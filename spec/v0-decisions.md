@@ -8,13 +8,13 @@ Answers to the open questions that block input and mistake handling. Tags:
 ## 1. Wrong dog placement
 
 - A heart is lost on a wrong placement. `[store]`
-- `[decision]` The wrong dog is not kept. The cell shows a short red flash, then becomes an X (the player now knows the cell is not a dog). One heart is lost.
+- `[decision]` The wrong dog is not kept. The cell shows a short red flash, then keeps a permanent marker that looks different from a normal X (a warm orange X in a ring). One heart is lost. The marker cannot be tapped, dragged over, replaced or undone, so the cell is never retried. (Confirmed by observation, see `handoff-observed-update.md`, items 1 and 2.)
 - Checking is against the stored solution. A dog that is legal under the rules but not in the solution is also wrong (the puzzle has one solution).
 
 ## 2. Hearts
 
 - Player starts with 3 hearts. `[store]`
-- `[decision]` At 0 hearts the level fails. The fail screen offers Retry (same level, fresh board and 3 hearts) and Back. No heal, revive or refund in v0. Undo never refunds a heart.
+- `[decision]` At 0 hearts the level fails. The fail screen offers Restart (same level, fresh board and 3 hearts) and Back. No heal, revive or refund in v0. Undo never refunds a heart.
 
 ## 3. Auto-X
 
@@ -22,7 +22,7 @@ Answers to the open questions that block input and mistake handling. Tags:
 
 ## 4. Undo
 
-- `[decision]` Undo reverses the last player action: an X mark, a removed X, or a correct dog (with any auto-marks it caused). Unlimited depth, no cost. A wrong-dog event (heart lost, cell turned X) is not undoable; the resulting X is a normal mark and can be undone like any other mark.
+- `[decision]` Undo reverses the last player action: an X mark, a removed X, or a correct dog (with any auto-marks it caused). Unlimited depth, no cost. A wrong-dog event (heart lost, permanent marker) is not undoable.
 
 ## 5. Hint
 
@@ -61,6 +61,32 @@ Answers to the open questions that block input and mistake handling. Tags:
 ## 9. Cell size and 12x12
 
 - `[decision]` Board fits the screen width with a 16 dp margin on each side. On a 360 dp wide phone that gives about 27 dp cells at 12x12, which is acceptable; no scrolling or zoom in v0. Use an expanded touch area so taps near cell edges still register. Revisit pinch zoom if testing shows missed taps.
+
+## Assumptions made by the implementation
+
+Choices the clean side made where this file was silent. They are not claims about the reference. Correct any that are wrong.
+
+- Tap on an X removes it (the X toggles). Tap on a dog does nothing; v0 has no way to remove a dog.
+- Drag marks only empty cells. It is one move and one undo step, however many cells it marks.
+- Double-tap on a cell that holds an X is allowed and checked like any other placement. A correct dog replaces the X. A wrong dog leaves the X and still costs a heart.
+- Move counter: each tap, drag, dog placement and wrong dog adds 1. Undo subtracts 1. The counter never goes below 0. A wrong dog is not undoable, so the counter does not return to 0 after a wrong dog.
+- A wrong dog on a cell that already has an X replaces the X with the permanent marker.
+- Auto-mark leaves existing X marks and dogs alone. Undo of the dog removes only the marks that auto-mark added.
+- Winning or failing ends the level: no further taps, drags, placements or undo.
+- Endless levels (62+): size is drawn from the bank's sizes in 8 to 12 and rank from 3 to 5, then the level from that pool. The draw is seeded by the level number, so a level number always gives the same board and Retry replays it. (Bank v1 had no 11x11 levels; bank v2 does.)
+- Fixed levels take the next level of their (size, rank) from the bank in file order. A repeated spec (for example 6x6 rank 1 on levels 10 and 11) takes consecutive levels. When the pool runs out it wraps.
+
+- `[decision]` A game in progress is not saved. Leaving a level or closing the app restarts that level. Only the current level number and the Auto-mark setting persist. Saving a game in progress is a possible v1 feature.
+- `[decision]` Winning a level unlocks the next one at once, even if the player leaves the win dialog with the Menu button.
+- `[decision]` Rules tip on levels 1 to 4: "Tap to cross a cell out. Double-tap to place a dog."
+- `[decision]` Hints do not point at cells that a placed dog already rules out (its row, column, region or neighbors). Those need no reasoning. The player's own X marks count as decided cells for the solver.
+- `[decision]` If any X mark covers a cell of the solution, Hint reports that and gives no step.
+
+## Additions from the observed-behavior update
+
+- `[decision]` Pattern Mode: a setting, off by default. When on, every cell shows a simple shape that is the same for all cells of a region and different for every region. It is a colour-blind aid.
+- `[decision]` Last-heart warning: when one heart is left, a dim overlay with a short message shows once per level attempt. The tap that dismisses it does not reach the board.
+- `[decision]` Not built in v0: the rules card with violated-rule highlight, the region progress strip, the instant-place tool, given dogs, score, sound and haptic settings, daily streak, guided tutorial. The violated-rule feedback does not apply: the engine checks every dog against the solution, so a wrong dog is never kept on the board.
 
 ## Still open (not decided here)
 

@@ -79,7 +79,9 @@ python3 generate.py --sizes 6 --per-rank 40 --out /tmp/n6.json --seed 116     # 
 python3 generate.py --sizes 10 --per-rank 40 --ranks 2,3,4,5 --out /tmp/n10.json --seed 120
 # rank 4 redo, sizes 6..10
 python3 generate.py --sizes 8 --ranks 4 --per-rank 40 --out /tmp/r4_n8.json --seed 158 --time-limit 900
-# 12x12, 16 seeds in parallel (161..1616), 3 levels per rank each
+# 11x11 and 12x12 (second pass, appended to the first bank): 8 and 14 seeds in parallel, a few levels per rank each
+python3 generate.py --sizes 11 --per-rank 4 --ranks 2,3,4,5 --out /tmp/n11_1.json --seed 171 --time-limit 900
+# first pass 12x12, 16 seeds in parallel (161..1616), 3 levels per rank each
 python3 generate.py --sizes 12 --per-rank 3 --ranks 2,3,4,5 --out /tmp/n12_1.json --seed 161 --time-limit 900
 python3 merge.py ../../data/levels/bank.json /tmp/n*.json /tmp/r4_n*.json   # after dropping the superseded rank-4 and 12x12 entries
 python3 validate.py ../../data/levels/bank.json
