@@ -102,7 +102,21 @@ Implemented in `tools/levelgen/generate.py` (see `tools.md`):
 
 Bank file format is in `tools.md`. It is not required to mimic the reference's container.
 
-Result (`data/levels/bank.json`, 1,334 levels, all validated, none duplicating a reference board):
+### Near-duplicate rule (bank v3)
+
+Exact-duplicate checks (8 symmetries, relabeling) are not enough. Boards that share a start seed share their dog layout and early region growth, and the annealing walk then keeps boards that differ by one or two cells. Players see these as the same level twice. Bank v2 had 4,314 such pairs (774 of 1,334 levels were in at least one pair).
+
+Rule, implemented in `tools/levelgen/similarity.py` and used by `generate.py`, `build_v3.py`, `merge.py` and `validate.py`:
+
+- Distance between two boards of the same size: apply each of the 8 board symmetries to one board, label every cell with the row of its region's dog (so region ids do not matter), count the cells whose labels differ, divide by N*N, take the minimum over the symmetries.
+- Two kept levels of the same size need a distance above `THRESH[size]`: 0.30 for sizes 6 and up, 0.25 at 5x5, 0.20 at 4x4 (small boards have few distinct layouts).
+- Applies across the whole size, all ranks together, not per rank.
+- From size 8 up, no two kept levels of a size may share a dog layout (modulo the 8 symmetries), so no two levels have the same solution.
+- Seeds are never reused by two kept levels of a size. The generator keeps at most one board per start seed (`one_per_seed`).
+
+Fixed levels stay in place: `build_v3.py` visits levels in order (earlier index first), keeps a level if it is far enough from all kept ones, and refills the others in place at the same index and rank. If a slot cannot be refilled, it is removed and later indexes of that (size, rank) shift down.
+
+Result (`data/levels/bank.json`, bank v3, 1,333 levels, all validated, no near-duplicates, none duplicating a reference board):
 
 | Size | Levels per rank (1..5) |
 |---|---|
@@ -111,7 +125,7 @@ Result (`data/levels/bank.json`, 1,334 levels, all validated, none duplicating a
 | 6 to 9 | 40 each |
 | 10 | 40 each for ranks 2..5 |
 | 11 | 32 each for ranks 2..5 |
-| 12 | 55, 61, 67, 21 for ranks 2..5 (time-limited; more needs longer runs) |
+| 12 | 54, 61, 67, 21 for ranks 2..5 (time-limited; more needs longer runs) |
 
 Fit against the reference (rank 4 and 5, mean steps and mean level-4 / level-5 steps): within noise at sizes 6 to 9 and rank 4 at 10 and 12 (e.g. 8x8 rank 4: 17.1 steps, 4.5 level-4 steps vs reference 16.5 and 4.3). Weaker spots: 10x10 rank 5 runs short (20.7 steps vs 24.1) and 12x12 rank 4 runs long (23.5 vs 20.1). Region shape: singletons per board 1.04 / 1.54 / 1.86 at 8 / 10 / 12 (reference 0.95 / 1.55 / 2.72); largest region fraction 0.30 / 0.28 / 0.31 (reference 0.25 / 0.22 / 0.22), so large regions run a little big. Tune `SIGMA` and `FRAC_CAP` to tighten.
 
