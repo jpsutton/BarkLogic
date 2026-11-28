@@ -21,14 +21,14 @@ object Game {
         val next = when (board[row, col]) {
             CellState.EMPTY -> CellState.MARK
             CellState.MARK -> CellState.EMPTY
-            CellState.DOG -> return state
+            CellState.DOG, CellState.WRONG -> return state
         }
         return commit(state, listOf(CellChange(cell, board[row, col], next)))
     }
 
     /**
-     * Drag over [cells] (row, col pairs): every empty cell gets an X. Cells that hold an X or a dog
-     * are left alone. One move and one undo step for the whole drag, however many cells it marks.
+     * Drag over [cells] (row, col pairs): every empty cell gets an X. Cells that hold an X, a dog or a
+     * wrong marker are left alone. One move and one undo step for the whole drag, however many cells it marks.
      */
     fun drag(state: GameState, cells: List<Pair<Int, Int>>): GameState {
         if (state.status != Status.PLAYING) return state
@@ -45,26 +45,22 @@ object Game {
      *
      * - Correct: the dog stays. With [autoMark], every other empty cell in its row, column and region and
      *   its 8 neighbors gets an X. The last dog wins the level.
-     * - Wrong, including a dog that is legal but not in the solution: not kept. The cell becomes an X, one
-     *   heart is lost, and the cell is reported in [GameState.wrongDog]. At 0 hearts the level fails.
-     *   Undo can remove the X but never gives the heart back.
-     * - On a cell that already holds a dog: nothing happens.
+     * - Wrong, including a dog that is legal but not in the solution: not kept. The cell gets the permanent
+     *   [CellState.WRONG] marker (replacing any X), one heart is lost, and the cell is reported in
+     *   [GameState.wrongDog]. At 0 hearts the level fails. Undo cannot take the marker back or refund the heart.
+     * - On a cell that already holds a dog or a wrong marker: nothing happens.
      */
     fun placeDog(state: GameState, row: Int, col: Int, autoMark: Boolean): GameState {
         if (state.status != Status.PLAYING) return state
         val board = state.board
         val cell = index(board, row, col)
         val before = board[row, col]
-        if (before == CellState.DOG) return state
+        if (before == CellState.DOG || before == CellState.WRONG) return state
 
         if (!board.level.isSolutionCell(row, col)) {
             val hearts = state.hearts - 1
-            val changes = if (before == CellState.MARK) {
-                emptyList()
-            } else {
-                listOf(CellChange(cell, before, CellState.MARK))
-            }
-            val next = apply(state, changes, record = changes.isNotEmpty())
+            // Not recorded in the history: the marker and the lost heart are permanent.
+            val next = apply(state, listOf(CellChange(cell, before, CellState.WRONG)), record = false)
             return next.copy(
                 hearts = hearts,
                 moves = state.moves + 1,
@@ -88,7 +84,7 @@ object Game {
 
     /**
      * Undo the latest undoable action: restore its cells. The move counter goes down by one. Hearts never
-     * come back; undoing a wrong dog only removes the X it left.
+     * come back, and a wrong dog's marker stays.
      */
     fun undo(state: GameState): GameState {
         if (!state.canUndo) return state

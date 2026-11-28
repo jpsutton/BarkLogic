@@ -76,9 +76,9 @@ class GameTest {
     }
 
     @Test
-    fun wrongDogBecomesMarkAndCostsAHeart() {
+    fun wrongDogLeavesAPermanentMarkerAndCostsAHeart() {
         val state = Game.placeDog(start, 0, 0, autoMark = false)
-        assertEquals(CellState.MARK, state.board[0, 0])
+        assertEquals(CellState.WRONG, state.board[0, 0])
         assertEquals(2, state.hearts)
         assertEquals(cell(4, 0, 0), state.wrongDog)
         assertEquals(Status.PLAYING, state.status)
@@ -88,16 +88,43 @@ class GameTest {
     fun legalButNotSolutionDogIsWrong() {
         // (0,2) breaks no rule on an empty board, but the solution has the dog at (0,1).
         val state = Game.placeDog(start, 0, 2, autoMark = false)
-        assertEquals(CellState.MARK, state.board[0, 2])
+        assertEquals(CellState.WRONG, state.board[0, 2])
         assertEquals(2, state.hearts)
     }
 
     @Test
-    fun wrongDogOnAnExistingMarkStillCostsAHeart() {
+    fun wrongDogOnAnExistingMarkReplacesIt() {
         val marked = Game.tap(start, 0, 0)
         val state = Game.placeDog(marked, 0, 0, autoMark = false)
-        assertEquals(CellState.MARK, state.board[0, 0])
+        assertEquals(CellState.WRONG, state.board[0, 0])
         assertEquals(2, state.hearts)
+    }
+
+    @Test
+    fun wrongMarkerCannotBeTappedDraggedOrRetried() {
+        val wrong = Game.placeDog(start, 0, 0, autoMark = false)
+        assertEquals(wrong, Game.tap(wrong, 0, 0))
+        assertEquals(wrong, Game.drag(wrong, listOf(0 to 0)))
+        assertEquals(wrong, Game.placeDog(wrong, 0, 0, autoMark = false))
+        assertEquals(2, Game.placeDog(wrong, 0, 0, autoMark = false).hearts)
+    }
+
+    @Test
+    fun wrongMarkerSurvivesUndoOfEarlierMoves() {
+        var state = Game.tap(start, 3, 3)
+        state = Game.placeDog(state, 0, 0, autoMark = false)
+        assertTrue(state.canUndo)
+        state = Game.undo(state)
+        assertEquals(CellState.EMPTY, state.board[3, 3])
+        assertEquals(CellState.WRONG, state.board[0, 0])
+        assertFalse(state.canUndo)
+    }
+
+    @Test
+    fun autoMarkLeavesWrongMarkersAlone() {
+        val wrong = Game.placeDog(start, 0, 0, autoMark = true)
+        val state = Game.placeDog(wrong, 0, 1, autoMark = true)
+        assertEquals(CellState.WRONG, state.board[0, 0])
     }
 
     @Test
@@ -125,7 +152,7 @@ class GameTest {
     fun undoNeverRefundsAHeart() {
         val wrong = Game.placeDog(start, 0, 0, autoMark = false)
         val undone = Game.undo(wrong)
-        assertEquals(CellState.EMPTY, undone.board[0, 0])
+        assertEquals(wrong, undone)
         assertEquals(2, undone.hearts)
     }
 

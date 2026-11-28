@@ -49,9 +49,24 @@ class HintsTest {
     }
 
     @Test
+    fun wrongMarkersCountAsRuledOutCells() {
+        val level = bank.levels(5, 1)[0]
+        val wrongCol = (level.solution[0] + 2) % 5
+        val state = Game.placeDog(Game.start(level), 0, wrongCol, autoMark = false)
+        val hint = Hints.hint(state)
+        val cell = when (hint) {
+            is Hint.Dog -> hint.cell
+            is Hint.NoDog -> hint.cell
+            else -> throw AssertionError("expected a step, got $hint")
+        }
+        assertTrue(cell != wrongCol)
+    }
+
+    @Test
     fun noHintAfterTheLevelEnds() {
         var state = Game.start(bank.levels(4, 1)[0])
-        repeat(3) { state = Game.placeDog(state, 0, (state.level.solution[0] + 2) % 4, false) }
+        // Three different wrong cells; a wrong marker cannot be retried.
+        for (col in (0 until 4).filter { it != state.level.solution[0] }) state = Game.placeDog(state, 0, col, false)
         assertEquals(Status.FAILED, state.status)
         assertEquals(Hint.None, Hints.hint(state))
     }

@@ -36,7 +36,8 @@ object Hints {
         val solver = SolverState(Geometry(level.size, level.regionMap))
         board.dogs().forEach { solver.place(it) }
         for (i in 0 until board.size * board.size) {
-            if (board[i / board.size, i % board.size] == CellState.MARK) solver.cand[i] = false
+            val cell = board[i / board.size, i % board.size]
+            if (cell == CellState.MARK || cell == CellState.WRONG) solver.cand[i] = false
         }
         val step = Solver.next(solver) ?: return Hint.None
         step.dog?.let { return Hint.Dog(it, step) }
