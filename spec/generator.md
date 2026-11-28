@@ -102,7 +102,7 @@ Implemented in `tools/levelgen/generate.py` (see `tools.md`):
 
 Bank file format is in `tools.md`. It is not required to mimic the reference's container.
 
-Result (`data/levels/bank.json`, 1,120 levels, all validated, none duplicating a reference board):
+Result (`data/levels/bank.json`, 1,334 levels, all validated, none duplicating a reference board):
 
 | Size | Levels per rank (1..5) |
 |---|---|
@@ -110,13 +110,14 @@ Result (`data/levels/bank.json`, 1,120 levels, all validated, none duplicating a
 | 5 | 6 each |
 | 6 to 9 | 40 each |
 | 10 | 40 each for ranks 2..5 |
-| 12 | 34, 34, 37, 13 for ranks 2..5 (time-limited; more needs longer runs) |
+| 11 | 32 each for ranks 2..5 |
+| 12 | 55, 61, 67, 21 for ranks 2..5 (time-limited; more needs longer runs) |
 
 Fit against the reference (rank 4 and 5, mean steps and mean level-4 / level-5 steps): within noise at sizes 6 to 9 and rank 4 at 10 and 12 (e.g. 8x8 rank 4: 17.1 steps, 4.5 level-4 steps vs reference 16.5 and 4.3). Weaker spots: 10x10 rank 5 runs short (20.7 steps vs 24.1) and 12x12 rank 4 runs long (23.5 vs 20.1). Region shape: singletons per board 1.04 / 1.54 / 1.86 at 8 / 10 / 12 (reference 0.95 / 1.55 / 2.72); largest region fraction 0.30 / 0.28 / 0.31 (reference 0.25 / 0.22 / 0.22), so large regions run a little big. Tune `SIGMA` and `FRAC_CAP` to tighten.
 
 Known limits:
 - 4x4: rank 5 is not reachable (the reference has 3 such levels). Ranks 1 to 4 are fine.
-- 12x12: generation is slow (the contradiction levels run on every candidate): about 15 minutes of CPU for a few dozen levels. Rank 1 does not exist at that size, matching the reference.
+- 11x11 and 12x12: generation is slow (the contradiction levels run on every candidate): about 15 minutes of CPU for a few dozen levels. Rank 1 does not exist at that size, matching the reference.
 
 ## Special level types worth considering later `[data]`
 
