@@ -73,8 +73,8 @@ Choices the clean side made where this file was silent. They are not claims abou
 - A wrong dog on a cell that already has an X changes no cell, so undo has nothing to take back for it.
 - Auto-mark leaves existing X marks and dogs alone. Undo of the dog removes only the marks that auto-mark added.
 - Winning or failing ends the level: no further taps, drags, placements or undo.
-- Endless levels (62+): the bank has no 11x11 levels, so size is drawn from the bank's sizes in 8 to 12 (8, 9, 10, 12) instead of 8 to 12 with 11. Rank is drawn from 3 to 5 and the level from that pool. The draw is seeded by the level number, so a level number always gives the same board and Retry replays it.
-- Fixed levels take the next level of their (size, rank) from the bank in file order. A repeated spec (for example 6x6 rank 1 on levels 10 and 11) takes consecutive levels. When the pool runs out it wraps. The 12x12 rank 5 pool is thin (13 levels).
+- Endless levels (62+): size is drawn from the bank's sizes in 8 to 12 and rank from 3 to 5, then the level from that pool. The draw is seeded by the level number, so a level number always gives the same board and Retry replays it. (Bank v1 had no 11x11 levels; bank v2 does.)
+- Fixed levels take the next level of their (size, rank) from the bank in file order. A repeated spec (for example 6x6 rank 1 on levels 10 and 11) takes consecutive levels. When the pool runs out it wraps.
 
 - `[decision]` A game in progress is not saved. Leaving a level or closing the app restarts that level. Only the current level number and the Auto-mark setting persist. Saving a game in progress is a possible v1 feature.
 - `[decision]` Winning a level unlocks the next one at once, even if the player leaves the win dialog with the Menu button.
