@@ -82,6 +82,12 @@ Choices the clean side made where this file was silent. They are not claims abou
 - `[decision]` Hints do not point at cells that a placed dog already rules out (its row, column, region or neighbors). Those need no reasoning. The player's own X marks count as decided cells for the solver.
 - `[decision]` If any X mark covers a cell of the solution, Hint reports that and gives no step.
 
+## Additions from the observed-behavior update
+
+- `[decision]` Pattern Mode: a setting, off by default. When on, every cell shows a simple shape that is the same for all cells of a region and different for every region. It is a colour-blind aid.
+- `[decision]` Last-heart warning: when one heart is left, a dim overlay with a short message shows once per level attempt. The tap that dismisses it does not reach the board.
+- `[decision]` Not built in v0: the rules card with violated-rule highlight, the region progress strip, the instant-place tool, given dogs, score, sound and haptic settings, daily streak, guided tutorial. The violated-rule feedback does not apply: the engine checks every dog against the solution, so a wrong dog is never kept on the board.
+
 ## Still open (not decided here)
 
 Win screen content, encouragement text, sounds, haptics, settings beyond Auto-mark, localization, meta features. Ask before inventing.
