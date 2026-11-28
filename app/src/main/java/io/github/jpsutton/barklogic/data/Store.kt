@@ -13,6 +13,13 @@ class Store(context: Context) {
         prefs.edit().putInt(LEVEL, number).apply()
     }
 
+    /** The game in progress as text (see `GameCodec`), or null when there is none. */
+    fun savedGame(): String? = prefs.getString(GAME, null)
+
+    fun setSavedGame(text: String?) {
+        prefs.edit().apply { if (text == null) remove(GAME) else putString(GAME, text) }.apply()
+    }
+
     /** Setting "Auto-mark", off by default (spec/v0-decisions.md, 3). */
     fun autoMark(): Boolean = prefs.getBoolean(AUTO_MARK, false)
 
@@ -29,6 +36,7 @@ class Store(context: Context) {
 
     private companion object {
         const val LEVEL = "level"
+        const val GAME = "game"
         const val AUTO_MARK = "auto_mark"
         const val PATTERN_MODE = "pattern_mode"
     }
