@@ -36,6 +36,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     var autoMark: Boolean by mutableStateOf(store.autoMark())
         private set
 
+    var patternMode: Boolean by mutableStateOf(store.patternMode())
+        private set
+
     /** The hint on screen, cleared by the next action. */
     var hint: Hint? by mutableStateOf(null)
         private set
@@ -43,6 +46,11 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseAutoMark(on: Boolean) {
         autoMark = on
         store.setAutoMark(on)
+    }
+
+    fun choosePatternMode(on: Boolean) {
+        patternMode = on
+        store.setPatternMode(on)
     }
 
     fun play() = start(levelNumber)

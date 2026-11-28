@@ -24,6 +24,11 @@ class UiLogicTest {
     }
 
     @Test
+    fun thereIsOneGlyphPerPaletteColor() {
+        assertEquals(RegionColors.PALETTE.size, PatternGlyphs.COUNT)
+    }
+
+    @Test
     fun everyRegionGetsItsOwnColor() {
         val bank = LevelBank.parse(File("../data/levels/bank.json").readText())
         for (size in bank.sizes) for (rank in bank.ranks(size)) for (level in bank.levels(size, rank).take(5)) {
