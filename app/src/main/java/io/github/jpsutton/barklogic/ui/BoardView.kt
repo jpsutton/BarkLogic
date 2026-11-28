@@ -3,13 +3,18 @@ package io.github.jpsutton.barklogic.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -71,24 +76,48 @@ fun BoardView(
             .fillMaxWidth()
             .aspectRatio(1f)
             .pointerInput(n) {
-                detectTapGestures(
-                    onTap = { BoardGeometry.cellAt(it.x, it.y, size.width.toFloat(), n, slop)?.let { (r, c) -> onTap(r, c) } },
-                    onDoubleTap = { BoardGeometry.cellAt(it.x, it.y, size.width.toFloat(), n, slop)?.let { (r, c) -> onDoubleTap(r, c) } },
-                )
-            }
-            .pointerInput(n) {
-                var crossed = LinkedHashSet<Pair<Int, Int>>()
-                detectDragGestures(
-                    onDragStart = { start ->
-                        crossed = LinkedHashSet()
-                        BoardGeometry.cellAt(start.x, start.y, size.width.toFloat(), n, slop)?.let { crossed += it }
-                    },
-                    onDrag = { change, _ ->
-                        BoardGeometry.cellAt(change.position.x, change.position.y, size.width.toFloat(), n, slop)?.let { crossed += it }
-                    },
-                    onDragEnd = { onDrag(crossed.toList()) },
-                    onDragCancel = { crossed = LinkedHashSet() },
-                )
+                // One pointer loop for taps and drags. Compose's own double-tap detection does not look at
+                // where the second tap lands, so two quick taps on different cells became a double tap.
+                val timeout = viewConfiguration.doubleTapTimeoutMillis
+                val resolver = TapResolver(timeout)
+                coroutineScope {
+                    fun run(action: TapAction?) {
+                        when (action) {
+                            is TapAction.Tap -> onTap(action.row, action.col)
+                            is TapAction.DoubleTap -> onDoubleTap(action.row, action.col)
+                            null -> Unit
+                        }
+                    }
+                    awaitEachGesture {
+                        val boardPx = size.width.toFloat()
+                        val down = awaitFirstDown()
+                        val first = BoardGeometry.cellAt(down.position.x, down.position.y, boardPx, n, slop)
+                        val moved = awaitTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                        if (moved != null) {
+                            run(resolver.flush())
+                            val crossed = LinkedHashSet<Pair<Int, Int>>()
+                            first?.let { crossed += it }
+                            BoardGeometry.cellAt(moved.position.x, moved.position.y, boardPx, n, slop)?.let { crossed += it }
+                            val finished = drag(down.id) { change ->
+                                BoardGeometry.cellAt(change.position.x, change.position.y, boardPx, n, slop)?.let { crossed += it }
+                                change.consume()
+                            }
+                            if (finished) onDrag(crossed.toList())
+                        } else {
+                            val up = currentEvent.changes.firstOrNull { it.id == down.id }
+                            if (first != null && up != null && !up.pressed && !up.isConsumed) {
+                                resolver.tap(first.first, first.second, up.uptimeMillis).forEach { run(it) }
+                                if (resolver.pending) {
+                                    val serial = resolver.serial
+                                    launch {
+                                        delay(timeout)
+                                        run(resolver.timeout(serial))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             },
     ) {
         val cell = size.width / n
