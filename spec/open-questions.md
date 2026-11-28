@@ -4,11 +4,11 @@
 
 1. ~~Region count = N?~~ Resolved: yes, verified on all core levels (see `generator.md`).
 2. Wrong placement: rejected immediately, or kept on board and flagged? Affects undo and heart logic.
-3. Out of hearts: fail, or can heal via ad/currency? (`heal_undo_*` exists in reference.)
+3. Out of hearts: fail, or can the player heal/revive (ad or currency)? The reference appears to have a heal/undo mechanic.
 4. Auto-X after placing a dog (row, column, region, neighbors): on, off, or setting?
 5. Is a timer shown? Store text says no timer; asset exists.
 6. Starter/locked dogs: how many, which board sizes?
-7. Hint tiers: reference has "Hint", "Sub hint", "Locate". What does each reveal?
+7. Hint tiers: the reference has more than one hint type plus a separate locate tool. What does each reveal?
 8. Largest board size on phone (12x12?) and minimum tap target.
 
 ## Product

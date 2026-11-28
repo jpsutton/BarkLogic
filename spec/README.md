@@ -12,6 +12,7 @@ Status: draft v1. The puzzle core is specified in full; look, feel and meta feat
 - `ui-layout.md` - screens, game screen layout, cell/region rendering (structural, from observation).
 - `fidelity-audit.md` - what is ready, what is missing.
 - `open-questions.md` - unverified claims and decisions still needed.
+- `v0-decisions.md` - BarkLogic's v0 choices for hearts, hints, undo, progression and layout (not claims about the reference).
 
 Data: `data/levels/bank.json` holds generated levels (original, ladder-graded, validated).
 
