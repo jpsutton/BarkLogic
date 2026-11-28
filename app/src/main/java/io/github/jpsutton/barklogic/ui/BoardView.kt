@@ -1,0 +1,137 @@
+package io.github.jpsutton.barklogic.ui
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
+import io.github.jpsutton.barklogic.game.CellState
+import io.github.jpsutton.barklogic.game.GameState
+
+private val DogColor = Color(0xFF3B2A1E)
+private val MarkColor = Color(0x99000000)
+
+/**
+ * The board: cells filled with their region color, no grid lines. Tap marks an X, double-tap places a dog,
+ * dragging marks every empty cell the finger crosses. Cells in [highlight] are lightened (the groups a hint
+ * is about) and [target] gets a ring.
+ */
+@Composable
+fun BoardView(
+    state: GameState,
+    highlight: Set<Int>,
+    target: Int?,
+    onTap: (Int, Int) -> Unit,
+    onDoubleTap: (Int, Int) -> Unit,
+    onDrag: (List<Pair<Int, Int>>) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val level = state.level
+    val n = level.size
+    val colors = remember(level) { RegionColors.assign(level).map { RegionColors.PALETTE[it] } }
+    val slop = with(LocalDensity.current) { 8.dp.toPx() }
+
+    // Red flash on the cell of a wrong dog.
+    val flash = remember { Animatable(0f) }
+    LaunchedEffect(state.wrongDog, state.moves) {
+        if (state.wrongDog != null) {
+            flash.snapTo(0.8f)
+            flash.animateTo(0f, tween(durationMillis = 600))
+        } else {
+            flash.snapTo(0f)
+        }
+    }
+
+    Canvas(
+        modifier
+            .fillMaxWidth()
+            .aspectRatio(1f)
+            .pointerInput(n) {
+                detectTapGestures(
+                    onTap = { BoardGeometry.cellAt(it.x, it.y, size.width.toFloat(), n, slop)?.let { (r, c) -> onTap(r, c) } },
+                    onDoubleTap = { BoardGeometry.cellAt(it.x, it.y, size.width.toFloat(), n, slop)?.let { (r, c) -> onDoubleTap(r, c) } },
+                )
+            }
+            .pointerInput(n) {
+                var crossed = LinkedHashSet<Pair<Int, Int>>()
+                detectDragGestures(
+                    onDragStart = { start ->
+                        crossed = LinkedHashSet()
+                        BoardGeometry.cellAt(start.x, start.y, size.width.toFloat(), n, slop)?.let { crossed += it }
+                    },
+                    onDrag = { change, _ ->
+                        BoardGeometry.cellAt(change.position.x, change.position.y, size.width.toFloat(), n, slop)?.let { crossed += it }
+                    },
+                    onDragEnd = { onDrag(crossed.toList()) },
+                    onDragCancel = { crossed = LinkedHashSet() },
+                )
+            },
+    ) {
+        val cell = size.width / n
+        for (r in 0 until n) for (c in 0 until n) {
+            val i = r * n + c
+            val topLeft = Offset(c * cell, r * cell)
+            drawRect(colors[level.regionOf(r, c)], topLeft, Size(cell + 0.5f, cell + 0.5f))
+            if (i in highlight) drawRect(Color.White.copy(alpha = 0.45f), topLeft, Size(cell + 0.5f, cell + 0.5f))
+            when (state.board[r, c]) {
+                CellState.EMPTY -> Unit
+                CellState.MARK -> drawMark(topLeft, cell)
+                CellState.DOG -> drawPaw(topLeft, cell)
+            }
+        }
+        state.wrongDog?.let { i ->
+            drawRect(Color.Red.copy(alpha = flash.value), Offset((i % n) * cell, (i / n) * cell), Size(cell, cell))
+        }
+        target?.let { i ->
+            val inset = cell * 0.08f
+            drawRoundRect(
+                Color.White,
+                Offset((i % n) * cell + inset, (i / n) * cell + inset),
+                Size(cell - 2 * inset, cell - 2 * inset),
+                CornerRadius(cell * 0.2f),
+                Stroke(width = cell * 0.1f),
+            )
+            drawRoundRect(
+                DogColor,
+                Offset((i % n) * cell + inset, (i / n) * cell + inset),
+                Size(cell - 2 * inset, cell - 2 * inset),
+                CornerRadius(cell * 0.2f),
+                Stroke(width = cell * 0.04f),
+            )
+        }
+    }
+}
+
+private fun DrawScope.drawMark(topLeft: Offset, cell: Float) {
+    val pad = cell * 0.3f
+    val width = (cell * 0.08f).coerceAtLeast(2f)
+    drawLine(MarkColor, topLeft + Offset(pad, pad), topLeft + Offset(cell - pad, cell - pad), width, StrokeCap.Round)
+    drawLine(MarkColor, topLeft + Offset(cell - pad, pad), topLeft + Offset(pad, cell - pad), width, StrokeCap.Round)
+}
+
+/** A paw print stands in for a dog until the game has its own art. */
+private fun DrawScope.drawPaw(topLeft: Offset, cell: Float) {
+    fun oval(cx: Float, cy: Float, w: Float, h: Float) =
+        drawOval(DogColor, topLeft + Offset((cx - w / 2) * cell, (cy - h / 2) * cell), Size(w * cell, h * cell))
+    oval(0.5f, 0.64f, 0.46f, 0.36f)
+    oval(0.26f, 0.44f, 0.15f, 0.2f)
+    oval(0.42f, 0.3f, 0.15f, 0.2f)
+    oval(0.58f, 0.3f, 0.15f, 0.2f)
+    oval(0.74f, 0.44f, 0.15f, 0.2f)
+}

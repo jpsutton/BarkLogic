@@ -1,4 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BarkLogic</string>
+    <string name="menu">Menu</string>
+    <string name="back">Back</string>
+    <string name="undo">Undo</string>
+    <string name="hint">Hint</string>
+    <string name="retry">Retry</string>
+    <string name="next_level">Next level</string>
+    <string name="level_number">Level %1$d</string>
+    <string name="moves">Moves: %1$d</string>
+    <string name="dogs_placed">Dogs: %1$d / %2$d</string>
+    <string name="hearts_description">%1$d of %2$d hearts left</string>
+    <string name="play_level">Play level %1$d</string>
+    <string name="how_to_play">How to play</string>
+    <string name="auto_mark">Auto-mark</string>
+    <string name="auto_mark_summary">Cross out the row, column, region and neighbors of each dog you place</string>
+    <string name="level_complete">Level complete</string>
+    <string name="win_summary">%1$d moves, %2$d of %3$d hearts left.</string>
+    <string name="out_of_hearts">Out of hearts</string>
+    <string name="fail_text">Try this level again with a fresh board.</string>
+    <string name="rules_tip">Tap to cross a cell out. Double-tap to place a dog.</string>
+    <string name="hint_dog">Dog here.</string>
+    <string name="hint_no_dog">No dog here.</string>
+    <string name="hint_none">No hint available.</string>
+    <string name="rules_goal">Put one dog in every row, every column and every colored region. The board is full of colors; each color is one region.</string>
+    <string name="rules_touch">Dogs may not touch each other, not even diagonally.</string>
+    <string name="rules_controls">Tap a cell to cross it out. Double-tap a cell to place a dog. Drag over cells to cross out many at once. Undo takes back your last action.</string>
+    <string name="rules_hearts">A dog on a wrong cell costs a heart and leaves a cross there. You have 3 hearts per level. Every puzzle can be solved by reasoning alone, with no guessing. The Hint button shows the next step.</string>
 </resources>
