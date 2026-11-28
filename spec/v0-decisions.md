@@ -76,7 +76,7 @@ Choices the clean side made where this file was silent. They are not claims abou
 - Endless levels (62+): size is drawn from the bank's sizes in 8 to 12 and rank from 3 to 5, then the level from that pool. The draw is seeded by the level number, so a level number always gives the same board and Retry replays it. (Bank v1 had no 11x11 levels; bank v2 does.)
 - Fixed levels take the next level of their (size, rank) from the bank in file order. A repeated spec (for example 6x6 rank 1 on levels 10 and 11) takes consecutive levels. When the pool runs out it wraps.
 
-- `[decision]` A game in progress is not saved. Leaving a level or closing the app restarts that level. Only the current level number and the Auto-mark setting persist. Saving a game in progress is a possible v1 feature.
+- `[decision]` A game in progress is kept. Leaving a level for the menu does not reset it, and it survives closing the app: the menu shows "Resume level N" and "Restart level N". Won and failed games are not kept. (This replaces the earlier v0 choice of restarting the level; the user found the reset undesirable.)
 - `[decision]` Winning a level unlocks the next one at once, even if the player leaves the win dialog with the Menu button.
 - `[decision]` Rules tip on levels 1 to 4: "Tap to cross a cell out. Double-tap to place a dog."
 - `[decision]` Hints do not point at cells that a placed dog already rules out (its row, column, region or neighbors). Those need no reasoning. The player's own X marks count as decided cells for the solver.
