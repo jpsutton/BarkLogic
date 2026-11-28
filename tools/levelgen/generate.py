@@ -211,12 +211,16 @@ def step_score(n, res, target):
     return abs(res["rank"] - target) * 100 + abs(res["steps"] - STEP_MEAN[n][target])
 
 
-def generate(n, want, rng, max_tries=200000, sigma=None, per_start=400):
+def generate(n, want, rng, max_tries=200000, sigma=None, per_start=400, accept=None, one_per_seed=False):
     """Return (dict rank -> entries, iterations). `want` maps rank -> count.
 
     Start from a random board, repair it to a unique solution by boundary moves, then walk
     over unique boards (annealing toward the target rank and mean step count), collecting
     every distinct board whose rank matches a requested rank.
+
+    accept(entry) -> bool, if given, can veto a candidate (used for near-duplicate filtering; it may
+    record the entry as a side effect when it returns True). With one_per_seed, a start seed
+    contributes at most one board, so no two kept levels share a seed.
     """
     sigma = SIGMA[n] if sigma is None else sigma
     got = {rk: [] for rk in want}
@@ -263,10 +267,13 @@ def generate(n, want, rng, max_tries=200000, sigma=None, per_start=400):
                 if key not in seen:
                     seen.add(key)
                     e = make_entry(n, list(reg), res, seed)
-                    e["solution"] = solution_of(n, reg)
-                    got[res["rank"]].append(e)
-                    if res["rank"] == target:
-                        break
+                    e["solution"] = list(sol)
+                    if accept is not None and not accept(e):
+                        e = None  # stays in `seen`: kept sets only grow, so a rejection is final
+                    if e is not None:
+                        got[res["rank"]].append(e)
+                        if one_per_seed or res["rank"] == target:
+                            break
             mv = propose_move(n, reg, sol, brng)
             if not mv:
                 continue
