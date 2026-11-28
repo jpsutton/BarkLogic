@@ -26,6 +26,7 @@ import io.github.jpsutton.barklogic.game.GameState
 
 private val DogColor = Color(0xFF3B2A1E)
 private val MarkColor = Color(0x99000000)
+private val WrongColor = Color(0xFFD9480F)
 
 /**
  * The board: cells filled with their region color, no grid lines. Tap marks an X, double-tap places a dog,
@@ -93,6 +94,7 @@ fun BoardView(
                 CellState.EMPTY -> Unit
                 CellState.MARK -> drawMark(topLeft, cell)
                 CellState.DOG -> drawPaw(topLeft, cell)
+                CellState.WRONG -> drawWrong(topLeft, cell)
             }
         }
         state.wrongDog?.let { i ->
@@ -123,6 +125,17 @@ private fun DrawScope.drawMark(topLeft: Offset, cell: Float) {
     val width = (cell * 0.08f).coerceAtLeast(2f)
     drawLine(MarkColor, topLeft + Offset(pad, pad), topLeft + Offset(cell - pad, cell - pad), width, StrokeCap.Round)
     drawLine(MarkColor, topLeft + Offset(cell - pad, pad), topLeft + Offset(pad, cell - pad), width, StrokeCap.Round)
+}
+
+/** The permanent marker of a wrong dog: a warm bold X in a ring, unlike the plain X. */
+private fun DrawScope.drawWrong(topLeft: Offset, cell: Float) {
+    val center = topLeft + Offset(cell / 2, cell / 2)
+    drawCircle(Color.White.copy(alpha = 0.55f), radius = cell * 0.36f, center = center)
+    drawCircle(WrongColor, radius = cell * 0.36f, center = center, style = Stroke(width = (cell * 0.07f).coerceAtLeast(2f)))
+    val arm = cell * 0.16f
+    val width = (cell * 0.1f).coerceAtLeast(2.5f)
+    drawLine(WrongColor, center + Offset(-arm, -arm), center + Offset(arm, arm), width, StrokeCap.Round)
+    drawLine(WrongColor, center + Offset(arm, -arm), center + Offset(-arm, arm), width, StrokeCap.Round)
 }
 
 /** A paw print stands in for a dog until the game has its own art. */

@@ -1,7 +1,10 @@
 package io.github.jpsutton.barklogic.game
 
-/** What the player has put on a cell. */
-enum class CellState { EMPTY, MARK, DOG }
+/**
+ * What the player has put on a cell. [WRONG] is the permanent marker a wrong dog leaves behind: it cannot be
+ * tapped, dragged over, replaced or undone, so the cell is never retried.
+ */
+enum class CellState { EMPTY, MARK, DOG, WRONG }
 
 /**
  * The player's marks and dogs on a [Level]. Immutable: every change returns a new board.

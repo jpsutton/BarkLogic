@@ -5,7 +5,7 @@
     <string name="back">Back</string>
     <string name="undo">Undo</string>
     <string name="hint">Hint</string>
-    <string name="retry">Retry</string>
+    <string name="retry">Restart</string>
     <string name="next_level">Next level</string>
     <string name="level_number">Level %1$d</string>
     <string name="moves">Moves: %1$d</string>
@@ -26,5 +26,5 @@
     <string name="rules_goal">Put one dog in every row, every column and every colored region. The board is full of colors; each color is one region.</string>
     <string name="rules_touch">Dogs may not touch each other, not even diagonally.</string>
     <string name="rules_controls">Tap a cell to cross it out. Double-tap a cell to place a dog. Drag over cells to cross out many at once. Undo takes back your last action.</string>
-    <string name="rules_hearts">A dog on a wrong cell costs a heart and leaves a cross there. You have 3 hearts per level. Every puzzle can be solved by reasoning alone, with no guessing. The Hint button shows the next step.</string>
+    <string name="rules_hearts">A dog on a wrong cell costs a heart and leaves an orange marker there for good. You have 3 hearts per level. Every puzzle can be solved by reasoning alone, with no guessing. The Hint button shows the next step.</string>
 </resources>
