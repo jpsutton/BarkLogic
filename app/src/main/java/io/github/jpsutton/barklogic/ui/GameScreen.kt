@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,6 +42,9 @@ import io.github.jpsutton.barklogic.solver.HintText
 /** Levels that show the one-line rules tip (spec/v0-decisions.md, 7). */
 private const val TIP_LEVELS = 4
 
+/** Screens shorter than this skip the rules card so the board stays on one screen. */
+private val RULES_CARD_MIN_HEIGHT = 720.dp
+
 @Composable
 fun GameScreen(vm: GameViewModel, onMenu: () -> Unit) {
     val state = vm.game ?: return
@@ -54,7 +58,9 @@ fun GameScreen(vm: GameViewModel, onMenu: () -> Unit) {
         else -> null
     }
 
-    Box(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    // The rules card needs room; on short screens the board and buttons come first.
+    val showRulesCard = maxHeight >= RULES_CARD_MIN_HEIGHT
     Column(
         Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -80,6 +86,7 @@ fun GameScreen(vm: GameViewModel, onMenu: () -> Unit) {
             Text(stringResource(R.string.moves, state.moves))
             Text(stringResource(R.string.dogs_placed, state.dogsPlaced, level.size))
         }
+        if (showRulesCard) RulesCard()
         if (vm.playing <= TIP_LEVELS) {
             Text(stringResource(R.string.rules_tip), style = MaterialTheme.typography.bodyMedium)
         }

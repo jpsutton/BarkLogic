@@ -126,7 +126,7 @@ fun BoardView(
     }
 }
 
-private fun DrawScope.drawMark(topLeft: Offset, cell: Float) {
+internal fun DrawScope.drawMark(topLeft: Offset, cell: Float) {
     val pad = cell * 0.3f
     val width = (cell * 0.08f).coerceAtLeast(2f)
     drawLine(MarkColor, topLeft + Offset(pad, pad), topLeft + Offset(cell - pad, cell - pad), width, StrokeCap.Round)
@@ -145,7 +145,7 @@ private fun DrawScope.drawWrong(topLeft: Offset, cell: Float) {
 }
 
 /** A paw print stands in for a dog until the game has its own art. */
-private fun DrawScope.drawPaw(topLeft: Offset, cell: Float) {
+internal fun DrawScope.drawPaw(topLeft: Offset, cell: Float) {
     fun oval(cx: Float, cy: Float, w: Float, h: Float) =
         drawOval(DogColor, topLeft + Offset((cx - w / 2) * cell, (cy - h / 2) * cell), Size(w * cell, h * cell))
     oval(0.5f, 0.64f, 0.46f, 0.36f)
