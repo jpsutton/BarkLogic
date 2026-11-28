@@ -17,6 +17,7 @@
     <string name="auto_mark_summary">Cross out the row, column, region and neighbors of each dog you place</string>
     <string name="pattern_mode">Pattern Mode</string>
     <string name="pattern_mode_summary">Draw a shape on every cell of a region, to tell regions apart without color</string>
+    <string name="last_heart">Last heart! One more wrong dog ends this level. Tap to continue.</string>
     <string name="level_complete">Level complete</string>
     <string name="win_summary">%1$d moves, %2$d of %3$d hearts left.</string>
     <string name="out_of_hearts">Out of hearts</string>

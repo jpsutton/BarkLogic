@@ -39,6 +39,14 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     var patternMode: Boolean by mutableStateOf(store.patternMode())
         private set
 
+    /** True once the player has dismissed the last-heart warning of this attempt. */
+    var lowLifeDismissed: Boolean by mutableStateOf(false)
+        private set
+
+    fun dismissLowLifeWarning() {
+        lowLifeDismissed = true
+    }
+
     /** The hint on screen, cleared by the next action. */
     var hint: Hint? by mutableStateOf(null)
         private set
@@ -71,6 +79,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     private fun start(number: Int) {
         playing = number
         hint = null
+        lowLifeDismissed = false
         game = Game.start(Progression.levelFor(bank, number))
     }
 
