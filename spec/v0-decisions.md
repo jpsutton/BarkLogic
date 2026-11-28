@@ -8,13 +8,13 @@ Answers to the open questions that block input and mistake handling. Tags:
 ## 1. Wrong dog placement
 
 - A heart is lost on a wrong placement. `[store]`
-- `[decision]` The wrong dog is not kept. The cell shows a short red flash, then becomes an X (the player now knows the cell is not a dog). One heart is lost.
+- `[decision]` The wrong dog is not kept. The cell shows a short red flash, then keeps a permanent marker that looks different from a normal X (a warm orange X in a ring). One heart is lost. The marker cannot be tapped, dragged over, replaced or undone, so the cell is never retried. (Confirmed by observation, see `handoff-observed-update.md`, items 1 and 2.)
 - Checking is against the stored solution. A dog that is legal under the rules but not in the solution is also wrong (the puzzle has one solution).
 
 ## 2. Hearts
 
 - Player starts with 3 hearts. `[store]`
-- `[decision]` At 0 hearts the level fails. The fail screen offers Retry (same level, fresh board and 3 hearts) and Back. No heal, revive or refund in v0. Undo never refunds a heart.
+- `[decision]` At 0 hearts the level fails. The fail screen offers Restart (same level, fresh board and 3 hearts) and Back. No heal, revive or refund in v0. Undo never refunds a heart.
 
 ## 3. Auto-X
 
@@ -22,7 +22,7 @@ Answers to the open questions that block input and mistake handling. Tags:
 
 ## 4. Undo
 
-- `[decision]` Undo reverses the last player action: an X mark, a removed X, or a correct dog (with any auto-marks it caused). Unlimited depth, no cost. A wrong-dog event (heart lost, cell turned X) is not undoable; the resulting X is a normal mark and can be undone like any other mark.
+- `[decision]` Undo reverses the last player action: an X mark, a removed X, or a correct dog (with any auto-marks it caused). Unlimited depth, no cost. A wrong-dog event (heart lost, permanent marker) is not undoable.
 
 ## 5. Hint
 
@@ -69,8 +69,8 @@ Choices the clean side made where this file was silent. They are not claims abou
 - Tap on an X removes it (the X toggles). Tap on a dog does nothing; v0 has no way to remove a dog.
 - Drag marks only empty cells. It is one move and one undo step, however many cells it marks.
 - Double-tap on a cell that holds an X is allowed and checked like any other placement. A correct dog replaces the X. A wrong dog leaves the X and still costs a heart.
-- Move counter: each tap, drag, dog placement and wrong dog adds 1. Undo subtracts 1. The counter never goes below 0.
-- A wrong dog on a cell that already has an X changes no cell, so undo has nothing to take back for it.
+- Move counter: each tap, drag, dog placement and wrong dog adds 1. Undo subtracts 1. The counter never goes below 0. A wrong dog is not undoable, so the counter does not return to 0 after a wrong dog.
+- A wrong dog on a cell that already has an X replaces the X with the permanent marker.
 - Auto-mark leaves existing X marks and dogs alone. Undo of the dog removes only the marks that auto-mark added.
 - Winning or failing ends the level: no further taps, drags, placements or undo.
 - Endless levels (62+): size is drawn from the bank's sizes in 8 to 12 and rank from 3 to 5, then the level from that pool. The draw is seeded by the level number, so a level number always gives the same board and Retry replays it. (Bank v1 had no 11x11 levels; bank v2 does.)
