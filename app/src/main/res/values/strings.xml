@@ -12,6 +12,8 @@
     <string name="dogs_placed">Dogs: %1$d / %2$d</string>
     <string name="hearts_description">%1$d of %2$d hearts left</string>
     <string name="play_level">Play level %1$d</string>
+    <string name="resume_level">Resume level %1$d</string>
+    <string name="restart_level">Restart level %1$d</string>
     <string name="how_to_play">How to play</string>
     <string name="auto_mark">Auto-mark</string>
     <string name="auto_mark_summary">Cross out the row, column, region and neighbors of each dog you place</string>
