@@ -21,7 +21,7 @@ Screens and panels the reference has:
 
 Top to bottom:
 
-1. Header: back button, level number ("Level %d"), settings button, hearts (3). Uses the shared back-and-settings header.
+1. Header: back button, level number, settings button, hearts (3). Uses the shared back-and-settings header.
 2. Progress strip: dogs-placed bar with wrong-mark dots. Likely just above or below the board.
 3. Board: square, centered, full width minus margin. The board has glow layers for combo/win feedback.
 4. Tool row below board: Hint (lamp), Locate, Undo/heal, Draft (pencil). Each is a tool button with a count badge for free uses. Ad badge on tools when out of free uses.

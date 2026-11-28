@@ -1,0 +1,67 @@
+# v0 decisions
+
+Answers to the open questions that block input and mistake handling. Tags:
+
+- `[store]` known from public descriptions of the reference game.
+- `[decision]` BarkLogic choice for v0. **Not a claim about the reference.** Change freely; the reference's real behavior is unverified (see `open-questions.md`).
+
+## 1. Wrong dog placement
+
+- A heart is lost on a wrong placement. `[store]`
+- `[decision]` The wrong dog is not kept. The cell shows a short red flash, then becomes an X (the player now knows the cell is not a dog). One heart is lost.
+- Checking is against the stored solution. A dog that is legal under the rules but not in the solution is also wrong (the puzzle has one solution).
+
+## 2. Hearts
+
+- Player starts with 3 hearts. `[store]`
+- `[decision]` At 0 hearts the level fails. The fail screen offers Retry (same level, fresh board and 3 hearts) and Back. No heal, revive or refund in v0. Undo never refunds a heart.
+
+## 3. Auto-X
+
+- `[decision]` A setting named "Auto-mark", default off. When on, placing a correct dog marks X on every other empty cell in its row, its column, its region, and its 8 neighbors. Those X marks are removed again if the dog is undone.
+
+## 4. Undo
+
+- `[decision]` Undo reverses the last player action: an X mark, a removed X, or a correct dog (with any auto-marks it caused). Unlimited depth, no cost. A wrong-dog event (heart lost, cell turned X) is not undoable; the resulting X is a normal mark and can be undone like any other mark.
+
+## 5. Hint
+
+- A hint points at a cell the rules have already decided and explains why. `[store]`
+- `[decision]` One tier in v0. Pressing Hint runs the solver (`tools/levelgen/solver.py` logic) on the current board and shows one decided cell: either "dog here" or "no dog here" (X), highlighted, with a one-sentence reason that names the technique (single, region in one line, line in one region, subset, contradiction). Unlimited, free in v0. No locate tool in v0.
+- The hint must be correct for the board as the player has it. If the player's marks contradict the solution, say so instead of hinting.
+
+## 6. Counters and UI chrome
+
+- `[decision]` No timer. `[store]` (store text stresses no time pressure)
+- `[decision]` Show: level number, hearts (3), a move counter (count of dog placements and mark changes), and dogs placed out of N.
+
+## 7. Progression
+
+- The reference's level curve is unknown. `[decision]` For v0 use this fixed schedule, then endless mode.
+- Level L is drawn from the bank by (size, rank), cycling through the bank's levels for that cell in file order.
+
+| Levels | Size | Ranks |
+|---|---|---|
+| 1-4 | 4x4 | 1, 2, 3, 4 |
+| 5-9 | 5x5 | 1, 2, 3, 4, 5 |
+| 10-19 | 6x6 | 1,1,2,2,3,3,4,4,5,5 |
+| 20-29 | 7x7 | same pattern |
+| 30-39 | 8x8 | same pattern |
+| 40-49 | 9x9 | same pattern |
+| 50-57 | 10x10 | 2,2,3,3,4,4,5,5 |
+| 58-61 | 12x12 | 2, 3, 4, 5 |
+| 62+ | endless | random size 8 to 12, rank 3 to 5 |
+
+- Rank 1 and 2 are tutorial-like; show a one-line rules tip on levels 1 to 4. No daily puzzle in v0.
+
+## 8. Draft / pencil mode
+
+- `[decision]` Later (not in v0).
+
+## 9. Cell size and 12x12
+
+- `[decision]` Board fits the screen width with a 16 dp margin on each side. On a 360 dp wide phone that gives about 27 dp cells at 12x12, which is acceptable; no scrolling or zoom in v0. Use an expanded touch area so taps near cell edges still register. Revisit pinch zoom if testing shows missed taps.
+
+## Still open (not decided here)
+
+Win screen content, encouragement text, sounds, haptics, settings beyond Auto-mark, localization, meta features. Ask before inventing.
