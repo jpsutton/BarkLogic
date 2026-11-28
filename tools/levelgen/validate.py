@@ -5,12 +5,14 @@ Usage: python3 validate.py bank.json
 Checks per level: size, region ids 0..N-1, 4-connected regions, valid solution (one per row,
 column, region, no touching), exhaustive uniqueness, stored rank/steps/r1..r5 match the solver,
 rank == highest level used, steps == sum(r), r1 == N. Also reports duplicates, including
-duplicates under the 8 board symmetries. Exit code 1 on any violation.
+duplicates under the 8 board symmetries, near-duplicates (distance <= similarity.THRESH[size], best
+symmetry, regions labeled by dog row) and reused seeds within a size. Exit code 1 on any violation.
 """
 import collections
 import json
 import sys
 
+import similarity
 import solver
 
 
@@ -98,7 +100,11 @@ def main():
     total = 0
     canon = {}
     dup = 0
-    for n, ranks in bank["sizes"].items():
+    near = 0
+    kept = {}
+    sizes_order = sorted(bank["sizes"], key=int)
+    for n in sizes_order:
+        ranks = bank["sizes"][n]
         for rk, entries in ranks.items():
             for e in entries:
                 total += 1
@@ -110,10 +116,17 @@ def main():
                     dup += 1
                     errs.append("duplicate of an earlier level")
                 canon[c] = True
+                k = kept.setdefault(e["size"], similarity.Kept(e["size"]))
+                if e["seed"] in k.seeds:
+                    errs.append("seed reused within size")
+                if k.too_close(e):
+                    near += 1
+                    errs.append("near-duplicate of an earlier level")
+                k.add(e)
                 if errs:
                     bad += 1
                     print("BAD", n, rk, e["seed"], errs)
-    print("checked %d levels, %d with violations, %d duplicates" % (total, bad, dup))
+    print("checked %d levels, %d with violations, %d duplicates, %d near-duplicates" % (total, bad, dup, near))
     sys.exit(1 if bad else 0)
 
 
