@@ -1,6 +1,9 @@
 package io.github.jpsutton.barklogic.ui
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -51,6 +54,7 @@ fun GameScreen(vm: GameViewModel, onMenu: () -> Unit) {
         else -> null
     }
 
+    Box(Modifier.fillMaxSize()) {
     Column(
         Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -108,6 +112,26 @@ fun GameScreen(vm: GameViewModel, onMenu: () -> Unit) {
                 modifier = Modifier.weight(1f),
             ) { Text(stringResource(R.string.hint)) }
         }
+    }
+    if (state.status == Status.PLAYING && state.hearts == 1 && !vm.lowLifeDismissed) {
+        // Dims the screen and takes the tap that dismisses it, so the tap does not reach the board.
+        Box(
+            Modifier.fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.55f))
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                    vm.dismissLowLifeWarning()
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                stringResource(R.string.last_heart),
+                Modifier.padding(32.dp)
+                    .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp))
+                    .padding(20.dp),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
+    }
     }
 
     when (state.status) {
