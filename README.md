@@ -19,6 +19,8 @@ scripts/docker-gradle.sh test lint assembleRelease   # same, in a container; no 
 
 - `app/src/main/java/io/github/jpsutton/barklogic/game/`: the rules, with no Android dependencies (`Level`,
   `Board`, `Rules`, `LevelBank`). JVM unit tests are in `app/src/test`.
+- `.../solver/`: the deduction solver (a port of `tools/levelgen/solver.py`) and the hints built on it.
+- `.../ui/`: Jetpack Compose screens and the `GameViewModel`. `.../data/Store.kt`: the current level and settings.
 - `data/levels/bank.json`: the level bank. Gradle packages it into the app as the asset `levels/bank.json`.
 - `tools/levelgen/`: Python tools that generate and validate level banks (see [spec/tools.md](spec/tools.md)).
 - `spec/`: the game spec.
