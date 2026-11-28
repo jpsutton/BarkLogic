@@ -8,9 +8,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import io.github.jpsutton.barklogic.data.Store
 import io.github.jpsutton.barklogic.game.Game
+import io.github.jpsutton.barklogic.game.GameCodec
 import io.github.jpsutton.barklogic.game.GameState
 import io.github.jpsutton.barklogic.game.LevelBank
 import io.github.jpsutton.barklogic.game.Progression
+import io.github.jpsutton.barklogic.game.SavedGame
 import io.github.jpsutton.barklogic.game.Status
 import io.github.jpsutton.barklogic.solver.Hint
 import io.github.jpsutton.barklogic.solver.Hints
@@ -23,6 +25,10 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The level number the Play button starts. */
     var levelNumber: Int by mutableIntStateOf(store.level())
+        private set
+
+    /** The game left unfinished, offered as "Resume" on the menu. Kept across app restarts. */
+    var saved: SavedGame? by mutableStateOf(store.savedGame()?.let { GameCodec.decode(it) { n -> Progression.levelFor(bank, n) } })
         private set
 
     /** The level being played, or null on the menu. */
@@ -61,7 +67,21 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         store.setPatternMode(on)
     }
 
-    fun play() = start(levelNumber)
+    /** Resume the unfinished game if there is one, else start the current level. */
+    fun play() {
+        val resume = saved
+        if (resume == null) {
+            start(levelNumber)
+        } else {
+            playing = resume.number
+            hint = null
+            lowLifeDismissed = false
+            game = resume.state
+        }
+    }
+
+    /** Start the level of the unfinished game (or the current level) again from a fresh board. */
+    fun restartLevel() = start(saved?.number ?: levelNumber)
 
     fun retry() = start(playing)
 
@@ -80,7 +100,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         playing = number
         hint = null
         lowLifeDismissed = false
-        game = Game.start(Progression.levelFor(bank, number))
+        game = Game.start(Progression.levelFor(bank, number)).also { remember(number, it) }
     }
 
     fun tap(row: Int, col: Int) = act { Game.tap(it, row, col) }
@@ -102,10 +122,22 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         if (after === before || after == before) return
         hint = null
         game = after
+        remember(playing, after)
         if (after.status == Status.WON && before.status != Status.WON && playing >= levelNumber) {
             // The next level is unlocked as soon as this one is won, so leaving the win dialog keeps it.
             levelNumber = playing + 1
             store.setLevel(levelNumber)
+        }
+    }
+
+    /** Keep a game that is still going, so leaving the level or the app does not lose it. */
+    private fun remember(number: Int, state: GameState) {
+        if (state.status == Status.PLAYING) {
+            saved = SavedGame(number, state)
+            store.setSavedGame(GameCodec.encode(number, state))
+        } else {
+            saved = null
+            store.setSavedGame(null)
         }
     }
 }

@@ -15,6 +15,9 @@ class Board private constructor(val level: Level, private val cells: Array<CellS
 
     val size: Int get() = level.size
 
+    /** The cells in row-major order. */
+    fun cells(): List<CellState> = cells.toList()
+
     operator fun get(row: Int, col: Int): CellState = cells[row * size + col]
 
     fun with(row: Int, col: Int, state: CellState): Board {
@@ -40,5 +43,13 @@ class Board private constructor(val level: Level, private val cells: Array<CellS
     fun isSolved(): Boolean {
         val dogs = dogs()
         return dogs.size == size && dogs.all { level.isSolutionCell(it / size, it % size) }
+    }
+
+    companion object {
+        /** A board with the given cells (row-major), for restoring a saved game. */
+        fun of(level: Level, cells: List<CellState>): Board {
+            require(cells.size == level.size * level.size) { "expected ${level.size * level.size} cells" }
+            return Board(level, cells.toTypedArray())
+        }
     }
 }

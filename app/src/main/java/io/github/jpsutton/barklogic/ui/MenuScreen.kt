@@ -33,8 +33,17 @@ fun MenuScreen(vm: GameViewModel, onRules: () -> Unit) {
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
         )
+        val saved = vm.saved
         Button(onClick = vm::play, Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.play_level, vm.levelNumber))
+            Text(
+                if (saved != null) stringResource(R.string.resume_level, saved.number)
+                else stringResource(R.string.play_level, vm.levelNumber),
+            )
+        }
+        if (saved != null) {
+            OutlinedButton(onClick = vm::restartLevel, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.restart_level, saved.number))
+            }
         }
         OutlinedButton(onClick = onRules, Modifier.fillMaxWidth()) { Text(stringResource(R.string.how_to_play)) }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
