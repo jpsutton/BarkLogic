@@ -20,8 +20,16 @@ class Store(context: Context) {
         prefs.edit().putBoolean(AUTO_MARK, on).apply()
     }
 
+    /** Setting "Pattern Mode": draw a shape on every cell of a region, off by default. */
+    fun patternMode(): Boolean = prefs.getBoolean(PATTERN_MODE, false)
+
+    fun setPatternMode(on: Boolean) {
+        prefs.edit().putBoolean(PATTERN_MODE, on).apply()
+    }
+
     private companion object {
         const val LEVEL = "level"
         const val AUTO_MARK = "auto_mark"
+        const val PATTERN_MODE = "pattern_mode"
     }
 }

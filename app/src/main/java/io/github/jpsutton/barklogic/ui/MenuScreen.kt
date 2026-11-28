@@ -44,5 +44,12 @@ fun MenuScreen(vm: GameViewModel, onRules: () -> Unit) {
             }
             Switch(checked = vm.autoMark, onCheckedChange = vm::chooseAutoMark)
         }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.pattern_mode), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.pattern_mode_summary), style = MaterialTheme.typography.bodySmall)
+            }
+            Switch(checked = vm.patternMode, onCheckedChange = vm::choosePatternMode)
+        }
     }
 }

@@ -25,6 +25,7 @@ import io.github.jpsutton.barklogic.game.CellState
 import io.github.jpsutton.barklogic.game.GameState
 
 private val DogColor = Color(0xFF3B2A1E)
+private val GlyphColor = Color(0x66000000)
 private val MarkColor = Color(0x99000000)
 private val WrongColor = Color(0xFFD9480F)
 
@@ -38,6 +39,7 @@ fun BoardView(
     state: GameState,
     highlight: Set<Int>,
     target: Int?,
+    patternMode: Boolean,
     onTap: (Int, Int) -> Unit,
     onDoubleTap: (Int, Int) -> Unit,
     onDrag: (List<Pair<Int, Int>>) -> Unit,
@@ -45,7 +47,8 @@ fun BoardView(
 ) {
     val level = state.level
     val n = level.size
-    val colors = remember(level) { RegionColors.assign(level).map { RegionColors.PALETTE[it] } }
+    val paletteIndex = remember(level) { RegionColors.assign(level) }
+    val colors = remember(paletteIndex) { paletteIndex.map { RegionColors.PALETTE[it] } }
     val slop = with(LocalDensity.current) { 8.dp.toPx() }
 
     // Red flash on the cell of a wrong dog.
@@ -90,6 +93,9 @@ fun BoardView(
             val topLeft = Offset(c * cell, r * cell)
             drawRect(colors[level.regionOf(r, c)], topLeft, Size(cell + 0.5f, cell + 0.5f))
             if (i in highlight) drawRect(Color.White.copy(alpha = 0.45f), topLeft, Size(cell + 0.5f, cell + 0.5f))
+            if (patternMode) {
+                PatternGlyphs.draw(this, paletteIndex[level.regionOf(r, c)], topLeft + Offset(cell / 2, cell / 2), cell * 0.17f, GlyphColor)
+            }
             when (state.board[r, c]) {
                 CellState.EMPTY -> Unit
                 CellState.MARK -> drawMark(topLeft, cell)

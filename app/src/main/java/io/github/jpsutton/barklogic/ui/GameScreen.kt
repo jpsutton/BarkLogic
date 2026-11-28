@@ -83,6 +83,7 @@ fun GameScreen(vm: GameViewModel, onMenu: () -> Unit) {
             state = state,
             highlight = highlight,
             target = target,
+            patternMode = vm.patternMode,
             onTap = vm::tap,
             onDoubleTap = vm::doubleTap,
             onDrag = vm::drag,
