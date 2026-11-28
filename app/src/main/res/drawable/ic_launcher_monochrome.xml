@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Paw print, inside the 66dp safe zone. -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,60 C44,60 36,68 36,76 C36,82 41,84 47,82 C51,81 57,81 61,82 C67,84 72,82 72,76 C72,68 64,60 54,60 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M37,52 m-6,0 a6,8 -20 1,0 12,0 a6,8 -20 1,0 -12,0 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M48,42 m-6,0 a6,8 0 1,0 12,0 a6,8 0 1,0 -12,0 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M60,42 m-6,0 a6,8 0 1,0 12,0 a6,8 0 1,0 -12,0 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M71,52 m-6,0 a6,8 20 1,0 12,0 a6,8 20 1,0 -12,0 Z" />
+</vector>
