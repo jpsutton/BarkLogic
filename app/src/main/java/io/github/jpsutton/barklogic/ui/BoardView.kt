@@ -20,13 +20,20 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import io.github.jpsutton.barklogic.R
 import io.github.jpsutton.barklogic.game.CellState
+import kotlin.math.roundToInt
 import io.github.jpsutton.barklogic.game.GameState
 
 /** Space between cells, as a fraction of a cell, so cells of one region stay readable. */
@@ -59,6 +66,7 @@ fun BoardView(
     val paletteIndex = remember(level) { RegionColors.assign(level) }
     val colors = remember(paletteIndex) { paletteIndex.map { RegionColors.PALETTE[it] } }
     val slop = with(LocalDensity.current) { 8.dp.toPx() }
+    val dog = ImageBitmap.imageResource(R.drawable.dog)
 
     // Red flash on the cell of a wrong dog.
     val flash = remember { Animatable(0f) }
@@ -130,13 +138,14 @@ fun BoardView(
             val rect = topLeft + Offset(gap, gap)
             drawRoundRect(colors[level.regionOf(r, c)], rect, inner, corner)
             if (i in highlight) drawRoundRect(Color.White.copy(alpha = 0.45f), rect, inner, corner)
-            if (patternMode) {
+            // Under an X or a wrong marker the shape would only add clutter; a dog covers it anyway.
+            if (patternMode && state.board[r, c] == CellState.EMPTY) {
                 PatternGlyphs.draw(this, paletteIndex[level.regionOf(r, c)], topLeft + Offset(cell / 2, cell / 2), cell * 0.17f, GlyphColor)
             }
             when (state.board[r, c]) {
                 CellState.EMPTY -> Unit
                 CellState.MARK -> drawMark(topLeft, cell)
-                CellState.DOG -> drawPaw(topLeft, cell)
+                CellState.DOG -> drawDog(dog, topLeft, cell)
                 CellState.WRONG -> drawWrong(topLeft, cell)
             }
         }
@@ -181,13 +190,14 @@ private fun DrawScope.drawWrong(topLeft: Offset, cell: Float) {
     drawLine(WrongColor, center + Offset(arm, -arm), center + Offset(-arm, arm), width, StrokeCap.Round)
 }
 
-/** A paw print stands in for a dog until the game has its own art. */
-internal fun DrawScope.drawPaw(topLeft: Offset, cell: Float) {
-    fun oval(cx: Float, cy: Float, w: Float, h: Float) =
-        drawOval(DogColor, topLeft + Offset((cx - w / 2) * cell, (cy - h / 2) * cell), Size(w * cell, h * cell))
-    oval(0.5f, 0.64f, 0.46f, 0.36f)
-    oval(0.26f, 0.44f, 0.15f, 0.2f)
-    oval(0.42f, 0.3f, 0.15f, 0.2f)
-    oval(0.58f, 0.3f, 0.15f, 0.2f)
-    oval(0.74f, 0.44f, 0.15f, 0.2f)
+/** The dog picture (Noto Emoji dog face, see art/README.md), fitted inside the cell and centered. */
+internal fun DrawScope.drawDog(dog: ImageBitmap, topLeft: Offset, cell: Float) {
+    val width = cell * 0.8f
+    val height = width * dog.height / dog.width
+    drawImage(
+        dog,
+        dstOffset = IntOffset((topLeft.x + (cell - width) / 2).roundToInt(), (topLeft.y + (cell - height) / 2).roundToInt()),
+        dstSize = IntSize(width.roundToInt(), height.roundToInt()),
+        filterQuality = FilterQuality.High,
+    )
 }
