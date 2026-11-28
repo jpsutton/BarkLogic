@@ -1,0 +1,17 @@
+Categories:
+  - Games
+License: MIT
+WebSite: https://github.com/jpsutton/BarkLogic
+SourceCode: https://github.com/jpsutton/BarkLogic
+IssueTracker: https://github.com/jpsutton/BarkLogic/issues
+Changelog: https://github.com/jpsutton/BarkLogic/releases
+
+AutoName: BarkLogic
+Name: BarkLogic
+Summary: Dog-themed logic puzzle on a grid of colored regions
+Description: |-
+  BarkLogic is a single-player logic puzzle. Place one dog in every row, every column and every colored
+  region of the board, and keep dogs from touching, even diagonally. Every puzzle has exactly one solution
+  that you can reach by deduction, with no guessing.
+
+  There are no ads, accounts or network access.
