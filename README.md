@@ -3,8 +3,28 @@
 A dog-themed logic puzzle for Android. Place one dog in every row, every column and every colored region of the
 board, and keep dogs from touching, even diagonally. Every puzzle has one solution you can reach by deduction.
 
-BarkLogic is a working title. The game is in development and has no release yet. It is built from the spec in
-[spec/](spec/README.md); start there. No ads, accounts or network access.
+BarkLogic is a working title. It is built from the spec in [spec/](spec/README.md); start there. No ads, accounts
+or network access.
+
+## Install
+
+BarkLogic runs on Android 8.0 or newer. The easiest way to install and update it is its F-Droid repository, which
+works in F-Droid, Droid-ify and Neo Store:
+
+1. On the phone, open [jpsutton.github.io/BarkLogic/fdroid](https://jpsutton.github.io/BarkLogic/fdroid/) and tap
+   **Add to F-Droid**.
+2. Install **BarkLogic** from that repository. New releases then show up as regular app updates.
+
+To add the repository by hand, use the address `https://jpsutton.github.io/BarkLogic/fdroid/repo` and check that its
+fingerprint is:
+
+```
+EC8022A08E2F2DCF60000CC50EFEF6DF521BB2346B8C575AB7289FA0EFBB5074
+```
+
+You can also download `barklogic-<version>.apk` from the
+[Releases page](https://github.com/jpsutton/BarkLogic/releases/latest) and install it directly. Android asks you to
+allow installs from your browser the first time.
 
 ## Build
 
