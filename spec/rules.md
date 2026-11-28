@@ -42,14 +42,14 @@ Rules 1-3 imply N dogs. Rule 4 is the "personal space" rule.
 | Tool | Behavior | Tag |
 |---|---|---|
 | Hint | Points at a cell the rules have already decided, with a short explanation of why | `[store]` (clone text), `[observed]` (free uses per day) |
-| Locate | Highlights a region/row/column to focus on ("A Color Region", "This Area", "Column %d" strings) | `[observed]` `[guess]` |
+| Locate | Highlights a region/row/column to focus on (its text names a region, an area or a column) | `[observed]` `[guess]` |
 | Undo / heal | Undo last action, possibly refunding a lost heart | `[observed]` |
 | Draft | Pencil-style notes | `[observed]` |
 | Auto-mark after placement | Placing a dog could auto-X its row, column, region, and 8 neighbors | `[guess]` (not verified; decide for BarkLogic) |
 
 ## Progress and scoring
 
-- Level number shown ("Level %d") and a move counter ("%d Moves"). `[observed]`
+- Level number shown and a move counter. `[observed]`
 - Progress bar of dogs placed, with wrong-mark indicators. `[observed]`
 - Win toasts in tiers by performance, e.g. perfect = no wasted moves. `[observed]`
 - Timer art exists, but store text says no timer pressure. Unverified whether it is shown. `[observed]`
