@@ -14,7 +14,7 @@ class LevelBankTest {
         // Level's constructor validates structure, so parsing alone checks all of them.
         val bank = LevelBank.parse(bankFile.readText())
         assertTrue("bank is empty", bank.count > 0)
-        assertEquals(listOf(4, 5, 6, 7, 8, 9, 10, 12), bank.sizes)
+        assertEquals((4..12).toList(), bank.sizes)
     }
 
     @Test
