@@ -138,7 +138,8 @@ fun BoardView(
             val rect = topLeft + Offset(gap, gap)
             drawRoundRect(colors[level.regionOf(r, c)], rect, inner, corner)
             if (i in highlight) drawRoundRect(Color.White.copy(alpha = 0.45f), rect, inner, corner)
-            if (patternMode) {
+            // Under an X or a wrong marker the shape would only add clutter; a dog covers it anyway.
+            if (patternMode && state.board[r, c] == CellState.EMPTY) {
                 PatternGlyphs.draw(this, paletteIndex[level.regionOf(r, c)], topLeft + Offset(cell / 2, cell / 2), cell * 0.17f, GlyphColor)
             }
             when (state.board[r, c]) {
