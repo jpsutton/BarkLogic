@@ -18,7 +18,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -27,10 +29,11 @@ import io.github.jpsutton.barklogic.R
 /** The three rules as small tiles with a diagram each, shown above the board. */
 @Composable
 fun RulesCard(modifier: Modifier = Modifier) {
+    val dog = ImageBitmap.imageResource(R.drawable.dog)
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Tile(stringResource(R.string.rules_tile_regions), Modifier.weight(1f), DrawScope::regionsDiagram)
-        Tile(stringResource(R.string.rules_tile_lines), Modifier.weight(1f), DrawScope::linesDiagram)
-        Tile(stringResource(R.string.rules_tile_touch), Modifier.weight(1f), DrawScope::touchDiagram)
+        Tile(stringResource(R.string.rules_tile_regions), Modifier.weight(1f)) { regionsDiagram(dog) }
+        Tile(stringResource(R.string.rules_tile_lines), Modifier.weight(1f)) { linesDiagram(dog) }
+        Tile(stringResource(R.string.rules_tile_touch), Modifier.weight(1f)) { touchDiagram(dog) }
     }
 }
 
@@ -65,28 +68,28 @@ private fun DrawScope.at(row: Int, col: Int) = Offset(col * size.width / GRID, r
 private val PlainCell = Color.White.copy(alpha = 0.7f)
 
 /** Two colored regions, one dog in each. */
-private fun DrawScope.regionsDiagram() {
+private fun DrawScope.regionsDiagram(dog: ImageBitmap) {
     val a = RegionColors.PALETTE[6]
     val b = RegionColors.PALETTE[1]
     for (r in 0 until GRID) for (c in 0 until GRID) cell(r, c, if (c == 0) a else b)
-    drawPaw(at(0, 0), size.width / GRID)
-    drawPaw(at(2, 2), size.width / GRID)
+    drawDog(dog, at(0, 0), size.width / GRID)
+    drawDog(dog, at(2, 2), size.width / GRID)
 }
 
 /** A row and a column picked out, one dog in each. */
-private fun DrawScope.linesDiagram() {
+private fun DrawScope.linesDiagram(dog: ImageBitmap) {
     val band = RegionColors.PALETTE[3]
     for (r in 0 until GRID) for (c in 0 until GRID) cell(r, c, if (r == 0 || c == 2) band else PlainCell)
-    drawPaw(at(0, 0), size.width / GRID)
-    drawPaw(at(2, 2), size.width / GRID)
+    drawDog(dog, at(0, 0), size.width / GRID)
+    drawDog(dog, at(2, 2), size.width / GRID)
 }
 
 /** A dog in the middle with crossed-out cells all around it. */
-private fun DrawScope.touchDiagram() {
+private fun DrawScope.touchDiagram(dog: ImageBitmap) {
     for (r in 0 until GRID) for (c in 0 until GRID) cell(r, c, PlainCell)
     val unit = size.width / GRID
     for (r in 0 until GRID) for (c in 0 until GRID) {
         if (r != 1 || c != 1) drawMark(at(r, c), unit)
     }
-    drawPaw(at(1, 1), unit)
+    drawDog(dog, at(1, 1), unit)
 }

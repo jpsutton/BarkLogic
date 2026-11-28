@@ -29,5 +29,6 @@ fun RulesScreen(onBack: () -> Unit) {
         Text(stringResource(R.string.rules_touch))
         Text(stringResource(R.string.rules_controls))
         Text(stringResource(R.string.rules_hearts))
+        Text(stringResource(R.string.dog_credit), style = MaterialTheme.typography.bodySmall)
     }
 }

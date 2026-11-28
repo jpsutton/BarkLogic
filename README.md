@@ -63,6 +63,10 @@ APK without rebuilding, tags `v<version>`, creates a GitHub release and updates 
 - `BARKLOGIC_FDROID_KEYSTORE`, `BARKLOGIC_FDROID_KEYSTORE_PASS`: signs the F-Droid index; its fingerprint is what
   clients pin. Alias `barklogic-fdroid`.
 
+## Credits
+
+The dog on the board is the Noto Emoji dog face by Google, used under the Apache License 2.0 (see [art/](art/README.md)).
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

@@ -23,6 +23,7 @@
     <string name="rules_tile_regions">One dog in each color region</string>
     <string name="rules_tile_lines">One dog in each row and column</string>
     <string name="rules_tile_touch">No touching, even diagonally</string>
+    <string name="dog_credit">Dog picture: Noto Emoji by Google, Apache License 2.0.</string>
     <string name="level_complete">Level complete</string>
     <string name="win_summary">%1$d moves, %2$d of %3$d hearts left.</string>
     <string name="out_of_hearts">Out of hearts</string>
