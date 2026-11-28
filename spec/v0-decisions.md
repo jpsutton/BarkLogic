@@ -62,6 +62,20 @@ Answers to the open questions that block input and mistake handling. Tags:
 
 - `[decision]` Board fits the screen width with a 16 dp margin on each side. On a 360 dp wide phone that gives about 27 dp cells at 12x12, which is acceptable; no scrolling or zoom in v0. Use an expanded touch area so taps near cell edges still register. Revisit pinch zoom if testing shows missed taps.
 
+## Assumptions made by the implementation
+
+Choices the clean side made where this file was silent. They are not claims about the reference. Correct any that are wrong.
+
+- Tap on an X removes it (the X toggles). Tap on a dog does nothing; v0 has no way to remove a dog.
+- Drag marks only empty cells. It is one move and one undo step, however many cells it marks.
+- Double-tap on a cell that holds an X is allowed and checked like any other placement. A correct dog replaces the X. A wrong dog leaves the X and still costs a heart.
+- Move counter: each tap, drag, dog placement and wrong dog adds 1. Undo subtracts 1. The counter never goes below 0.
+- A wrong dog on a cell that already has an X changes no cell, so undo has nothing to take back for it.
+- Auto-mark leaves existing X marks and dogs alone. Undo of the dog removes only the marks that auto-mark added.
+- Winning or failing ends the level: no further taps, drags, placements or undo.
+- Endless levels (62+): the bank has no 11x11 levels, so size is drawn from the bank's sizes in 8 to 12 (8, 9, 10, 12) instead of 8 to 12 with 11. Rank is drawn from 3 to 5 and the level from that pool. The draw is seeded by the level number, so a level number always gives the same board and Retry replays it.
+- Fixed levels take the next level of their (size, rank) from the bank in file order. A repeated spec (for example 6x6 rank 1 on levels 10 and 11) takes consecutive levels. When the pool runs out it wraps. The 12x12 rank 5 pool is thin (13 levels).
+
 ## Still open (not decided here)
 
 Win screen content, encouragement text, sounds, haptics, settings beyond Auto-mark, localization, meta features. Ask before inventing.
