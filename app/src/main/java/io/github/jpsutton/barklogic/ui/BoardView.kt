@@ -24,6 +24,10 @@ import androidx.compose.ui.unit.dp
 import io.github.jpsutton.barklogic.game.CellState
 import io.github.jpsutton.barklogic.game.GameState
 
+/** Space between cells, as a fraction of a cell, so cells of one region stay readable. */
+private const val GAP_FRACTION = 0.03f
+private const val CORNER_FRACTION = 0.14f
+
 private val DogColor = Color(0xFF3B2A1E)
 private val GlyphColor = Color(0x66000000)
 private val MarkColor = Color(0x99000000)
@@ -88,11 +92,15 @@ fun BoardView(
             },
     ) {
         val cell = size.width / n
+        val gap = cell * GAP_FRACTION
+        val inner = Size(cell - 2 * gap, cell - 2 * gap)
+        val corner = CornerRadius(cell * CORNER_FRACTION)
         for (r in 0 until n) for (c in 0 until n) {
             val i = r * n + c
             val topLeft = Offset(c * cell, r * cell)
-            drawRect(colors[level.regionOf(r, c)], topLeft, Size(cell + 0.5f, cell + 0.5f))
-            if (i in highlight) drawRect(Color.White.copy(alpha = 0.45f), topLeft, Size(cell + 0.5f, cell + 0.5f))
+            val rect = topLeft + Offset(gap, gap)
+            drawRoundRect(colors[level.regionOf(r, c)], rect, inner, corner)
+            if (i in highlight) drawRoundRect(Color.White.copy(alpha = 0.45f), rect, inner, corner)
             if (patternMode) {
                 PatternGlyphs.draw(this, paletteIndex[level.regionOf(r, c)], topLeft + Offset(cell / 2, cell / 2), cell * 0.17f, GlyphColor)
             }
