@@ -105,7 +105,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     fun tap(row: Int, col: Int) = act { Game.tap(it, row, col) }
 
-    fun doubleTap(row: Int, col: Int) = act { Game.placeDog(it, row, col, autoMark) }
+    fun doubleTap(row: Int, col: Int) = act { Game.doubleTap(it, row, col, autoMark) }
 
     fun drag(cells: List<Pair<Int, Int>>) = act { Game.drag(it, cells) }
 

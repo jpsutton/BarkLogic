@@ -67,7 +67,8 @@ Answers to the open questions that block input and mistake handling. Tags:
 Choices the clean side made where this file was silent. They are not claims about the reference. Correct any that are wrong.
 
 - Tap on an X removes it (the X toggles). Tap on a dog does nothing; v0 has no way to remove a dog.
-- Drag marks only empty cells. It is one move and one undo step, however many cells it marks.
+- Drag marks empty cells, or erases X's if it starts on an X (user request: clearing by swiping should be as easy as marking). The start cell decides the mode. Dogs and wrong markers are never touched. It is one move and one undo step, however many cells it changes.
+- A tap acts at once, with no wait for a possible second tap. The second tap of a double tap takes the first tap back, then places the dog. The net result is one move.
 - Double-tap on a cell that holds an X is allowed and checked like any other placement. A correct dog replaces the X. A wrong dog leaves the X and still costs a heart.
 - Move counter: each tap, drag, dog placement and wrong dog adds 1. Undo subtracts 1. The counter never goes below 0. A wrong dog is not undoable, so the counter does not return to 0 after a wrong dog.
 - A wrong dog on a cell that already has an X replaces the X with the permanent marker.
