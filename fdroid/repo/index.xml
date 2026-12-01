@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fdroid>
+	<repo icon="icon.png" name="BarkLogic" pubkey="30820501308202e9a0030201020208669c10d4bec89fd4300d06092a864886f70d01010c0500302e3111300f060355040a13086a70737574746f6e31193017060355040313104261726b4c6f676963206664726f69643020170d3236313132383034333032345a180f32313236313130343034333032345a302e3111300f060355040a13086a70737574746f6e31193017060355040313104261726b4c6f676963206664726f696430820222300d06092a864886f70d01010105000382020f003082020a0282020100b7d3236f67a7fa0e89c2aef59b416a64fe3453a559e536ab62e3c33a99d3060fde65a6df67854b8b3ff04075bc99d960ac95f8665bc54e77bddaf3ef9ffac6859c673ead6774e8cfde1b2858dba1d0f498b200e68035d3ae50efe087c94169bfabe86e588ed876003065d1a8d92d0053b46d6cf65c8d1423c178076b445dd08b66754314515536e4f93ba3e62ae4c6b255926342d898c70a1528b8f793a54b8f611476ff9fb87f1120b2927d5a2ad03db442869af8a05c72a1d2565403f1b91aa870640d73657c662e982dcd25a18e08a11509aeb33a97829c2dff95f7ab883e6630e943d54c007432cb82ef1558bbc33ecbdf18994d895b186c0de1c2a89dcf8792dd93e0cb819a8ccd32598781a165c188d7487f9ea8b52ba9d90dbda3737639b781d1e783b84b2311380abb5c43e9dbe0e7243a7a6fa7266e853ef0dd8846701482548c16d95044f1adb40b110af95d0944941369820ce4cc6945d9e67ade618bbed55c247b14afba6a410c409741a621ab5b66cc19a98135accc516499c9c303c7813937b5dd7374b95c4b806ec3137490b0b04ca6d308445beebe240b8ad60d9601f12855ce6edb0281e1c8f640b4866a5d4e5a998c28d04bb0b3b06827841ab5ce489b3fe1ced376a3649e18553dfaad2678b472b1e34acf72acc87742ff886cd5a26d6e76b3b6a7cb7ea6361923357e7784e8b7e6d13d42432942dd530203010001a321301f301d0603551d0e041604144feb8c745f21268eaba2704a866b0da4186beab2300d06092a864886f70d01010c0500038202010089e4a36a5c80d3505a8448ed8fa61f6d01f0058a74754b09fbc55c9fc92d19c9048293c72992ba77fba956f0c5f0cbcb6f238514192707c3ab33096d956822618eb9797f378c58ca74687c68038bc6b5cc03eea40877b6e3d9b6283e47943246d410e30543df67e7f637502e0721349a760b8e11f83ae066e18da07ac1e1e3671fe5b8c8cf29a838e3180fa527849900822fd192798562fefa813b88379877ece572c682e2e370f91e8f72de2c435b5b478b72dc09896a9bfa195b2b104b7708efb1d1a5fe887b632337001818fff77a799584b6453108ae1c86aa030f4f19052f39a1c127ab6ce7fc3d2a0bf33198abec3c03aeaf961f790f3370f23b4013a57593ade4b8b4d3278780f21cc50b486fbcfcaef4714aad284638cbe8d2860464e569fd6d95771c35400e1f9f2b5466b47b4491b291672702e08f6177a54105cf9f56526f18b13400fe0bac9e847698ab2e05b21efd24f0799bd7723eff2bafb543a90cc336d4cf128c96d7a7df5a06d2e5ee5f9f5f3beb2d005c6dd781b4e126b13effbcbf62f9689c6148461a7c2854a07a8163589bcb6c72f1d7f218984876830a921c9c0b619bd086b76363f7bac374ec38a0d1ba40832f008cbafa3f65e518bc4ac367e2a4e5321d0b3fa56dd3780aeee3f652f9ebba52f42d72ba3905db0803da01634e138b10e23c8ec63805ececaf6c06b81729f49dc32376824bd0e1" timestamp="1796090422" url="https://jpsutton.github.io/BarkLogic/fdroid/repo" version="20002">
+		<description>BarkLogic, a dog-themed logic puzzle for Android. Built and signed by the release workflow of https://github.com/jpsutton/BarkLogic.</description>
+	</repo>
+	<application id="io.github.jpsutton.barklogic">
+		<id>io.github.jpsutton.barklogic</id>
+		<added>2026-11-28</added>
+		<lastupdated>2026-12-01</lastupdated>
+		<name>BarkLogic</name>
+		<summary>Dog-themed logic puzzle on a grid of colored regions</summary>
+		<desc>BarkLogic is a single-player logic puzzle. Place one dog in every row, every column and every colored
+region of the board, and keep dogs from touching, even diagonally. Every puzzle has exactly one solution
+that you can reach by deduction, with no guessing.
+
+There are no ads, accounts or network access.</desc>
+		<license>MIT</license>
+		<categories>Games</categories>
+		<category>Games</category>
+		<web>https://github.com/jpsutton/BarkLogic</web>
+		<source>https://github.com/jpsutton/BarkLogic</source>
+		<tracker>https://github.com/jpsutton/BarkLogic/issues</tracker>
+		<changelog>https://github.com/jpsutton/BarkLogic/releases</changelog>
+		<marketversion></marketversion>
+		<marketvercode>201</marketvercode>
+		<package>
+			<version>0.2.1</version>
+			<versioncode>201</versioncode>
+			<apkname>barklogic-0.2.1.apk</apkname>
+			<hash type="sha256">899efd5b9f6fde22e8104bf89f6e00712e9e9ae66cc97c43525beb92a666f8bc</hash>
+			<size>1130358</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>37</targetSdkVersion>
+			<added>2026-12-01</added>
+			<sig>73beef92a14f121245edda5d07ebdbe6</sig>
+			<permissions>io.github.jpsutton.barklogic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>200</versioncode>
+			<apkname>barklogic-0.2.0.apk</apkname>
+			<hash type="sha256">6b96087a177ea14f3742e29dad9c8913e94eda8e02a37afb3b73bfec2232dcfb</hash>
+			<size>1130358</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>37</targetSdkVersion>
+			<added>2026-11-28</added>
+			<sig>73beef92a14f121245edda5d07ebdbe6</sig>
+			<permissions>io.github.jpsutton.barklogic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.2</version>
+			<versioncode>102</versioncode>
+			<apkname>barklogic-0.1.2.apk</apkname>
+			<hash type="sha256">35fc94c8af88e4e51021b8d7dc29a2ee774caf509a8fda7866ec10e610acb4d4</hash>
+			<size>1076895</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>37</targetSdkVersion>
+			<added>2026-11-28</added>
+			<sig>73beef92a14f121245edda5d07ebdbe6</sig>
+			<permissions>io.github.jpsutton.barklogic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+</fdroid>

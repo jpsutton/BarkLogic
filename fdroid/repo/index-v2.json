@@ -1,0 +1,150 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "BarkLogic"
+    },
+    "description": {
+      "en-US": "BarkLogic, a dog-themed logic puzzle for Android. Built and signed by the release workflow of https://github.com/jpsutton/BarkLogic."
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/icon.png",
+        "sha256": "9c7392434f163c4a2e61194acb227add499ae6395d06c0ac69dfcdc12b5f8df0",
+        "size": 823
+      }
+    },
+    "address": "https://jpsutton.github.io/BarkLogic/fdroid/repo",
+    "timestamp": 1796090422000,
+    "categories": {
+      "Games": {
+        "name": {
+          "en-US": "Games"
+        }
+      }
+    }
+  },
+  "packages": {
+    "io.github.jpsutton.barklogic": {
+      "metadata": {
+        "added": 1795872543000,
+        "categories": [
+          "Games"
+        ],
+        "changelog": "https://github.com/jpsutton/BarkLogic/releases",
+        "issueTracker": "https://github.com/jpsutton/BarkLogic/issues",
+        "lastUpdated": 1796090419000,
+        "license": "MIT",
+        "sourceCode": "https://github.com/jpsutton/BarkLogic",
+        "webSite": "https://github.com/jpsutton/BarkLogic",
+        "name": {
+          "en-US": "BarkLogic"
+        },
+        "summary": {
+          "en-US": "Dog-themed logic puzzle on a grid of colored regions"
+        },
+        "description": {
+          "en-US": "BarkLogic is a single-player logic puzzle. Place one dog in every row, every column and every colored\nregion of the board, and keep dogs from touching, even diagonally. Every puzzle has exactly one solution\nthat you can reach by deduction, with no guessing.\n\nThere are no ads, accounts or network access."
+        },
+        "preferredSigner": "f6041b8f3c8f2d87889be08df8c08a5d5b70b45d8c60ce5a7593152eef5c4dab"
+      },
+      "versions": {
+        "899efd5b9f6fde22e8104bf89f6e00712e9e9ae66cc97c43525beb92a666f8bc": {
+          "added": 1796090419000,
+          "file": {
+            "name": "/barklogic-0.2.1.apk",
+            "sha256": "899efd5b9f6fde22e8104bf89f6e00712e9e9ae66cc97c43525beb92a666f8bc",
+            "size": 1130358
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.2.1",
+            "versionCode": 201,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "f6041b8f3c8f2d87889be08df8c08a5d5b70b45d8c60ce5a7593152eef5c4dab"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "io.github.jpsutton.barklogic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
+        "6b96087a177ea14f3742e29dad9c8913e94eda8e02a37afb3b73bfec2232dcfb": {
+          "added": 1795886982000,
+          "file": {
+            "name": "/barklogic-0.2.0.apk",
+            "sha256": "6b96087a177ea14f3742e29dad9c8913e94eda8e02a37afb3b73bfec2232dcfb",
+            "size": 1130358
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.2.0",
+            "versionCode": 200,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "f6041b8f3c8f2d87889be08df8c08a5d5b70b45d8c60ce5a7593152eef5c4dab"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "io.github.jpsutton.barklogic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
+        "35fc94c8af88e4e51021b8d7dc29a2ee774caf509a8fda7866ec10e610acb4d4": {
+          "added": 1795874192000,
+          "file": {
+            "name": "/barklogic-0.1.2.apk",
+            "sha256": "35fc94c8af88e4e51021b8d7dc29a2ee774caf509a8fda7866ec10e610acb4d4",
+            "size": 1076895
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.2",
+            "versionCode": 102,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "f6041b8f3c8f2d87889be08df8c08a5d5b70b45d8c60ce5a7593152eef5c4dab"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "io.github.jpsutton.barklogic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
