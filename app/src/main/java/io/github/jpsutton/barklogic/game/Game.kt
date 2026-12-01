@@ -27,17 +27,38 @@ object Game {
     }
 
     /**
-     * Drag over [cells] (row, col pairs): every empty cell gets an X. Cells that hold an X, a dog or a
-     * wrong marker are left alone. One move and one undo step for the whole drag, however many cells it marks.
+     * Drag over [cells] (row, col pairs, the first is where the finger went down). If the first cell holds an
+     * X, the drag erases: every X among the cells is removed. Otherwise it marks: every empty cell gets an X.
+     * Dogs and wrong markers are never touched. One move and one undo step for the whole drag, however many
+     * cells it changes.
      */
     fun drag(state: GameState, cells: List<Pair<Int, Int>>): GameState {
+        if (state.status != Status.PLAYING || cells.isEmpty()) return state
+        val board = state.board
+        val indices = cells.map { (r, c) -> index(board, r, c) }.distinct()
+        val erase = board[indices.first() / board.size, indices.first() % board.size] == CellState.MARK
+        val from = if (erase) CellState.MARK else CellState.EMPTY
+        val to = if (erase) CellState.EMPTY else CellState.MARK
+        val changes = indices
+            .filter { board[it / board.size, it % board.size] == from }
+            .map { CellChange(it, from, to) }
+        return if (changes.isEmpty()) state else commit(state, changes)
+    }
+
+    /**
+     * Second tap of a double tap. The first tap was already applied as a single tap (so the X shows with no
+     * delay). Take that tap back, then [placeDog]. If the first tap changed nothing (the cell holds a dog or
+     * a wrong marker) there is nothing to take back.
+     */
+    fun doubleTap(state: GameState, row: Int, col: Int, autoMark: Boolean): GameState {
         if (state.status != Status.PLAYING) return state
         val board = state.board
-        val changes = cells.map { (r, c) -> index(board, r, c) }
-            .distinct()
-            .filter { board[it / board.size, it % board.size] == CellState.EMPTY }
-            .map { CellChange(it, CellState.EMPTY, CellState.MARK) }
-        return if (changes.isEmpty()) state else commit(state, changes)
+        val cell = index(board, row, col)
+        val now = board[row, col]
+        val last = state.history.lastOrNull()?.singleOrNull()
+        val firstTapApplied = (now == CellState.EMPTY || now == CellState.MARK) &&
+            last != null && last.index == cell && last.after == now && last.before != now
+        return placeDog(if (firstTapApplied) undo(state) else state, row, col, autoMark)
     }
 
     /**
@@ -91,7 +112,10 @@ object Game {
         val last = state.history.last()
         var board = state.board
         for (change in last.asReversed()) {
-            board = board.with(change.index / board.size, change.index % board.size, change.before)
+            val r = change.index / board.size
+            val c = change.index % board.size
+            // A wrong marker put on an X later stays, whatever the earlier X's undo would restore.
+            if (board[r, c] != CellState.WRONG) board = board.with(r, c, change.before)
         }
         return state.copy(
             board = board,

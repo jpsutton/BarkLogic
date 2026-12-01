@@ -53,9 +53,69 @@ class GameTest {
     }
 
     @Test
+    fun dragStartingOnAnXErasesXsAsOneMove() {
+        var state = Game.placeDog(start, 0, 1, autoMark = false)
+        state = Game.drag(state, listOf(1 to 0, 2 to 1, 3 to 3))
+        val moves = state.moves
+        // Starts on an X: erases the Xs it crosses, leaves empty cells and the dog alone.
+        val erased = Game.drag(state, listOf(2 to 1, 0 to 0, 0 to 1, 1 to 0))
+        assertEquals(CellState.EMPTY, erased.board[2, 1])
+        assertEquals(CellState.EMPTY, erased.board[1, 0])
+        assertEquals(CellState.EMPTY, erased.board[0, 0])
+        assertEquals(CellState.DOG, erased.board[0, 1])
+        assertEquals(CellState.MARK, erased.board[3, 3])
+        assertEquals(moves + 1, erased.moves)
+        val undone = Game.undo(erased)
+        assertEquals(CellState.MARK, undone.board[2, 1])
+        assertEquals(CellState.MARK, undone.board[1, 0])
+        assertEquals(moves, undone.moves)
+    }
+
+    @Test
+    fun dragStartingOnAnEmptyCellDoesNotEraseXs() {
+        val state = Game.tap(start, 1, 0)
+        val dragged = Game.drag(state, listOf(0 to 0, 1 to 0, 2 to 0))
+        assertEquals(CellState.MARK, dragged.board[0, 0])
+        assertEquals(CellState.MARK, dragged.board[1, 0])
+        assertEquals(CellState.MARK, dragged.board[2, 0])
+    }
+
+    @Test
+    fun doubleTapTakesBackTheFirstTapAndPlacesTheDog() {
+        val tapped = Game.tap(start, 0, 1)
+        val placed = Game.doubleTap(tapped, 0, 1, autoMark = false)
+        assertEquals(CellState.DOG, placed.board[0, 1])
+        assertEquals(1, placed.moves)
+        assertEquals(1, placed.history.size)
+    }
+
+    @Test
+    fun doubleTapOnAnXAfterTheFirstTapRemovedIt() {
+        val marked = Game.tap(start, 0, 0)
+        // Double tap on the X: first tap clears it, second tap checks a dog there (wrong).
+        val first = Game.tap(marked, 0, 0)
+        val wrong = Game.doubleTap(first, 0, 0, autoMark = false)
+        assertEquals(CellState.WRONG, wrong.board[0, 0])
+        assertEquals(2, wrong.hearts)
+        assertEquals(2, wrong.moves)
+        // Only the earlier X is undoable; undoing it must not wipe the wrong marker.
+        assertEquals(1, wrong.history.size)
+        assertEquals(CellState.WRONG, Game.undo(wrong).board[0, 0])
+    }
+
+    @Test
+    fun doubleTapWithNoFirstTapEffectUndoesNothing() {
+        val dog = Game.placeDog(start, 0, 1, autoMark = false)
+        val marked = Game.tap(dog, 0, 0)
+        // The first tap landed on the dog and changed nothing; the dog must not be undone.
+        val again = Game.doubleTap(marked, 0, 1, autoMark = false)
+        assertEquals(marked, again)
+    }
+
+    @Test
     fun dragOverNothingNewIsNotAMove() {
-        val state = Game.tap(start, 0, 0)
-        assertEquals(state, Game.drag(state, listOf(0 to 0)))
+        val state = Game.placeDog(start, 0, 1, autoMark = false)
+        assertEquals(state, Game.drag(state, listOf(0 to 1)))
     }
 
     @Test
