@@ -1,54 +1,38 @@
 package io.github.jpsutton.barklogic.ui
 
-/** What the board should do after resolving taps. */
+/** What the board should do after a tap. */
 sealed interface TapAction {
+    /** A tap. Applied at once, so the cell reacts with no delay. */
     data class Tap(val row: Int, val col: Int) : TapAction
+
+    /** The second tap of a double tap. The first tap was already applied as a [Tap] and must be taken back. */
     data class DoubleTap(val row: Int, val col: Int) : TapAction
 }
 
 /**
- * Tells a single tap from a double tap on the board. A double tap is two taps on the same cell within
- * [timeoutMs]. A tap on a different cell, or after the timeout, is not the second half of a double tap:
- * the earlier tap counts as a single tap and the new tap starts waiting.
- *
- * The caller starts a timer after each [tap] that left a tap [pending] and calls [timeout] with the
- * [serial] it saw when the timer expires.
+ * Tells a single tap from a double tap on the board without making a single tap wait. Every tap is
+ * reported at once as [TapAction.Tap]. A second tap on the same cell within [timeoutMs] is reported as
+ * [TapAction.DoubleTap], which replaces the first tap's effect. A tap on a different cell, or after the
+ * timeout, is a new tap.
  */
 class TapResolver(private val timeoutMs: Long) {
-    private var pendingCell: Pair<Int, Int>? = null
-    private var pendingAt = 0L
+    private var lastCell: Pair<Int, Int>? = null
+    private var lastAt = 0L
 
-    /** Changes with every event, so a timer started for an older tap does nothing. */
-    var serial = 0
-        private set
-
-    val pending: Boolean get() = pendingCell != null
-
-    /** A tap on ([row], [col]) at [nowMs]. Returns what to do right now. */
-    fun tap(row: Int, col: Int, nowMs: Long): List<TapAction> {
-        serial++
+    /** A tap on ([row], [col]) at [nowMs]. */
+    fun tap(row: Int, col: Int, nowMs: Long): TapAction {
         val cell = row to col
-        val earlier = pendingCell
-        if (earlier == cell && nowMs - pendingAt <= timeoutMs) {
-            pendingCell = null
-            return listOf(TapAction.DoubleTap(row, col))
+        if (lastCell == cell && nowMs - lastAt <= timeoutMs) {
+            lastCell = null
+            return TapAction.DoubleTap(row, col)
         }
-        pendingCell = cell
-        pendingAt = nowMs
-        return if (earlier == null) emptyList() else listOf(TapAction.Tap(earlier.first, earlier.second))
+        lastCell = cell
+        lastAt = nowMs
+        return TapAction.Tap(row, col)
     }
 
-    /** The timer for [forSerial] expired: the waiting tap was a single tap. */
-    fun timeout(forSerial: Int): TapAction? {
-        if (forSerial != serial) return null
-        return flush()
-    }
-
-    /** Settle the waiting tap now, for example when a drag starts. */
-    fun flush(): TapAction? {
-        val cell = pendingCell ?: return null
-        pendingCell = null
-        serial++
-        return TapAction.Tap(cell.first, cell.second)
+    /** Forget the last tap, for example when a drag starts, so it cannot pair with the next tap. */
+    fun reset() {
+        lastCell = null
     }
 }
